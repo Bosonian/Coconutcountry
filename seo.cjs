@@ -39,7 +39,7 @@ const langs=['en','de','x-default']
 function optimise(html,{i,lang,path,articles,url,names,offers}){
  const de=lang==='de',t=(en,ger)=>de?ger:en
  const title=pages[i][+de]+' | '+brand,description=pages[i][2+Number(de)]
- const canonical=absolute(path,lang),image=origin+html.match(/class="scene active" src="([^"]+)/)[1]
+ const canonical=absolute(path,lang),image=origin+html.match(/class="(?:scene active|vista selected)" src="([^"]+)/)[1]
  const home=absolute('',lang),org=origin+'/#agency',site=origin+'/#site'
  const crumbs=[[home,t('Home','Startseite')]]
  if(i>=8)crumbs.push([absolute('blog/',lang),t('Kerala travel guide','Kerala-Reiseführer')])

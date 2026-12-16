@@ -137,7 +137,35 @@ if(i>=8){
 }
 const chatLabel=t('Chat on WhatsApp','Auf WhatsApp schreiben'),upLabel=t('Back to top','Nach oben')
 html=html.replace('<dialog ',`<div class="quick"><button id="toTop" hidden title="${upLabel}" aria-label="${upLabel}">${glyph('M5 12l7-7 7 7M12 5v15')}</button><a id="chat" aria-label="${chatLabel}" title="${chatLabel}" href="https://wa.me/916282554747?text=${encodeURIComponent(t('Hello, I’d like to plan a trip to Kerala.','Guten Tag, ich möchte eine Reise nach Kerala planen.'))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 17.2A10 10 0 1 1 7 20.7L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.6q-2 1-1 4.1 2.2 5 7.3 6.1 3 .3 3.2-2.4l-3.1-1.6-1.3 1.4q-2.5-1.1-3.5-3.4l1-1.4L9.3 6.6Z"/></svg></a></div><dialog `).replaceAll('v=16','v=17').replace('finder.js?v=13','finder.js?v=17')
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=18')
+if(i===0){
+ const order=[1,6,7,0,8,4,5,2]
+ const shots=['g26','12','kochilanes','','g7','11','g4','16','g33']
+ const locationPair=['9.59° N  76.43° E','10.09° N  77.06° E','9.97° N  76.23° E','','9.53° N  77.20° E','9.60° N  76.30° E','9.49° N  76.33° E','8.74° N  76.70° E','8.40° N  76.98° E']
+ const explore=t('Explore ','Entdecken Sie ')
+ const backdrops='<img class="vista selected" src="/12.webp" alt="" fetchpriority="high"><img class="vista" src="/12.webp" alt="">' 
+ const panels=order.map((k,j)=>{
+  const pos=j>4?j-8:j
+  const label=atlasNames[k]
+  return `<a class="leaf" data-offset="${pos}" data-key="${k}" href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}" aria-label="${explore+label}" ${j?'tabindex="-1" aria-hidden="true"':''}><img draggable="false" alt="" src="/${shots[k]}.webp" fetchpriority="${!j?'high':Math.abs(pos)>2?'low':'auto'}"><span class="geoPair">${locationPair[k]}</span><span class="leafTitle"><span>${localNames[k]}</span><strong>${label}</strong></span>${glyph('M5 19 19 5M6 5h13v13')}</a>`
+ }).join('')
+ const copy=`<section class="voyage" aria-label="${t('Discover Kerala','Kerala entdecken')}">
+ <div class="scenery" aria-hidden="true">${backdrops}</div>
+ <div class="stage">
+ <div class="invitation"><div class="imprint"><img src="/compass.svg" alt="">${t('The Kerala Travel Journal','Das Kerala-Reisetagebuch')}</div>
+ <h1>Find My <em>Kerala</em></h1>
+ <p>${title} ${desc}</p>
+ <a href="#finder" class="discover">${t('Discover my Kerala','Mein Kerala entdecken')}${glyph('M2 12h19m-7-7 7 7-7 7')}</a></div>
+ <div class="reel" role="group" aria-roledescription="${t('carousel','Karussell')}" aria-label="${t('Kerala destinations','Reiseziele in Kerala')}">
+ <div class="fan">${panels}<button class="keepView pinPlace" data-pin="1" aria-label="${t('Save Munnar','Merken · Munnar')}" aria-pressed="false"><i data-i="heart"></i></button></div>
+ <div class="transport"><button id="rewind" aria-label="${t('Previous destination','Vorheriges Reiseziel')}"><i data-i="left"></i></button>
+ <span class="number">01</span><div class="ticks" aria-hidden="true">${order.map((_,j)=>'<span class="'+(j?'':'lit')+'"></span>').join('')}</div><span>08</span>
+ <button id="advance" aria-label="${t('Next destination','Nächstes Reiseziel')}"><i data-i="right"></i></button>
+ <button id="autoplay" aria-label="${t('Pause slideshow','Diashow pausieren')}"></button></div>
+ <span class="spoken" aria-live="off">Munnar</span>
+ </div></div></section>`
+ html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
+}
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }

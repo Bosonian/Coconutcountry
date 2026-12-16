@@ -239,3 +239,92 @@ form.oninput=()=>{$('#draftBackup').hidden=true;$('#draftBackup textarea').value
 $('#draftHelp').hidden=true
 form.hidden=false
 }
+
+if($('.voyage')){
+ const stage=$('.voyage'),fan=$('.fan'),cards=all('.leaf'),views=all('.vista'),ticks=all('.ticks span')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),play=$('#autoplay'),heart=$('.keepView')
+ let current=0,stopped=motion.matches,onScreen=true,held=false,timer,down,swipeUntil=0,settled=0,layer=0
+ function schedule(){
+  clearTimeout(timer)
+  const running=onScreen&&!document.hidden&&!stopped&&!held
+  stage.classList.toggle('playing',running)
+  const label=stopped?t('Play slideshow','Diashow starten'):t('Pause slideshow','Diashow pausieren')
+  play.setAttribute('aria-label',label)
+  play.title=label
+  play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(stopped?'M7 4L20 12 7 20Z':'M6 5H10V19H6ZM14 5H18V19H14Z')+'"/></svg>'
+  $('.spoken').setAttribute('aria-live',stopped?'polite':'off')
+  if(running)timer=setTimeout(()=>shift(1,false),8000)
+ }
+ function shift(delta,manual=true){
+  if(manual)stopped=true
+  const size=cards.length, next=(current+delta+size)%size
+  const photo=cards[next].querySelector('img')
+  if(!photo.naturalWidth){
+   if(!manual&&photo.complete&&Math.abs(delta)<size-1){shift(delta+1,false);return}
+   if(manual&&!photo.complete)photo.decode().then(()=>{if((current+delta+size)%size===next)shift(delta)}).catch(()=>{})
+   schedule();return
+  }
+  const transfer=cards[current]===document.activeElement
+  current=next
+  settled=performance.now()+(motion.matches?0:880)
+  layer=1-layer
+  views[layer].src=photo.src
+  views[layer].classList.add('selected')
+  views[1-layer].classList.remove('selected')
+  cards.forEach((card,j)=>{
+   const pos=(j-current+size+3)%size-3
+   card.dataset.offset=pos
+   card.tabIndex=pos?-1:0
+   card.setAttribute('aria-hidden',String(!!pos))
+
+   ticks[j].classList.toggle('lit',!pos)
+  })
+  const key=Number(cards[current].dataset.key)
+  heart.dataset.pin=key
+  heart.setAttribute('aria-label',t('Save ','Merken · ')+pinNames[key])
+  pinSync()
+  $('.number').textContent=String(current+1).padStart(2,'0')
+  schedule()
+  $('.spoken').textContent=pinNames[key]
+  if(transfer)cards[current].focus({preventScroll:true})
+ }
+ $('#rewind').onclick=()=>shift(-1)
+ $('#advance').onclick=()=>shift(1)
+ play.onclick=()=>{stopped=!stopped;held=false;schedule()}
+ fan.addEventListener('click',e=>{
+  if(performance.now()<swipeUntil){e.preventDefault();e.stopPropagation();return}
+  const link=e.target.closest('.leaf')
+  if(link&&e.detail&&performance.now()<settled&&!+link.dataset.offset){e.preventDefault();return}
+  if(link&&+link.dataset.offset){e.preventDefault();shift(+link.dataset.offset)}
+ },true)
+ fan.ondragstart=e=>e.preventDefault()
+ fan.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||heart.contains(e.target))return
+  down={id:e.pointerId,x:e.clientX,y:e.clientY}
+  e.target.setPointerCapture(e.pointerId)
+ })
+ fan.addEventListener('pointercancel',()=>down=null)
+ fan.addEventListener('pointerup',e=>{
+  if(!down||down.id!==e.pointerId)return
+  const x=e.clientX-down.x,y=e.clientY-down.y
+  down=null
+  if(Math.abs(x)>32&&Math.abs(x)>Math.abs(y)*1.25){
+   swipeUntil=performance.now()+350;shift(x<0?1:-1)
+  }
+ })
+ $('.reel').addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowRight'?1:-1)}
+ })
+ stage.addEventListener('focusin',e=>{if(e.target!==play&&e.target.matches(':focus-visible')){stopped=true;schedule()}})
+ stage.addEventListener('pointerdown',e=>{if(!play.contains(e.target)){stopped=true;schedule()}})
+ for(const el of [heart,$('.transport'),$('.discover')]){
+  el.onpointerenter=e=>{if(e.pointerType==='mouse'){held=true;schedule()}}
+  el.onpointerleave=()=>{if(held){held=false;schedule()}}
+ }
+ motion.addEventListener('change',()=>{if(motion.matches)stopped=true;schedule()})
+ document.addEventListener('visibilitychange',schedule)
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  onScreen=entry.isIntersecting;schedule()
+ }).observe(stage)
+ schedule()
+}
