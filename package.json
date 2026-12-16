@@ -1,0 +1,12 @@
+{
+  "name": "coconut-country-holidays",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node generate.cjs",
+    "test": "node generate.cjs && node check.mjs && node desk-check.mjs"
+  }
+}

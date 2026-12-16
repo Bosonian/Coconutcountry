@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="none">
+<defs><filter id="brush" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".009 .024" numOctaves="5" seed="12" result="dry"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+<feDisplacementMap in="blur" in2="dry" scale="89" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs>
+<path fill="black" filter="url(#brush)" d="M37 50Q101 14 255 33T575 26Q716 21 855 45Q896 123 866 244T868 442L850 550Q767 586 582 568T288 575L48 557Q9 429 35 296T37 50Z"/>
+</svg>

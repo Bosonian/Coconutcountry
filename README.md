@@ -1,5 +1,15 @@
 # Coconut Country Holidays
 
-English and German Kerala Travel Journal, Find My Kerala, PDF guides and enquiry management.
+English and German Kerala Travel Journal, Find My Kerala, PDF guides and enquiry management. This is the portable application source. Generated pages and platform-specific build helpers are omitted.
 
-Run `npm ci`, `node generate.cjs`, `node check.mjs`, `node desk-check.mjs` and `npm run build` with Node 22.13 or later. Edit the templates and modules before regenerating pages. The public site uses the Sites worker runtime with a managed database and trusted identity. Never expose the dashboard behind untrusted client identity headers. Configure GUIDE_FROM and RESEND_API_KEY in the deployment environment only. Without a verified sender, email requests remain queued for manual delivery. No customer data or deployment secrets belong in Git.
+## Build and test
+
+Use Node.js 24. No package installation is needed for generation or tests.
+
+- `npm run build` generates both languages, shared route code and the German desk.
+- `npm test` rebuilds and runs the SQLite-backed tests using a simulated mail provider.
+- Serve the generated public directory locally for layout review. The live APIs require the worker.
+
+## Hosting
+
+The hosted version runs on Sites. A separate deployment needs a bundler supporting Vite raw imports and import.meta.glob, the worker entry in worker/index.ts, static assets under public and the DB binding with the SQL migrations in order. Never expose the dashboard behind untrusted client identity headers. Use a platform that strips user-supplied identity headers and supplies verified identity before forwarding requests. Configure GUIDE_FROM and RESEND_API_KEY through the hosting provider only. Without a verified sender, email requests remain queued for manual delivery. No customer data or deployment secrets belong in Git.

@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mani’s travel desk | Coconut Country Holidays</title>
+<link rel="stylesheet" href="/style.css"><style>
+body{color:#163d34;background:#f7f7ef}header{background:#0b4034;color:white;padding:17px 5%;gap:24px}header img{margin-right:auto;width:155px}header a{font-size:.92rem}main{width:min(1360px,91%);margin:auto;padding:36px 0}.top,.flex,.line,.filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.line{justify-content:space-between}.top img{width:37%;max-height:135px;object-fit:contain;mix-blend-mode:multiply}h1{font-size:clamp(2.5rem,4vw,4.2rem);margin:6px 0}h2{font-size:2rem}small,.muted{color:#506861;font-size:.88rem}small{text-transform:uppercase;letter-spacing:.11em;font-weight:600}.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin:24px 0 30px;background:#104637;color:white;border-radius:20px;padding:24px 4px;gap:4px}.metrics div{padding:0 20px;display:grid;align-content:start;gap:4px;border-left:1px solid #ffffff36}.metrics div:first-child{border:0}.metrics b{font:2rem Georgia;color:#ffda8b}.metrics span{font-size:.91rem}#tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.chip{padding:8px 14px;border:1px solid #cad7cc;border-radius:30px;font-size:.92rem;background:white}.chip[aria-pressed=true]{background:#144e3f;color:white}.filter>*{width:auto;margin:0;font-size:.95rem}.filter input{flex:1;min-width:190px}.frame{background:white;border:1px solid #dfe6dc;border-radius:18px;margin:17px 0;overflow:hidden}table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:16px;border-bottom:1px solid #e8eee8}th{font-size:.86rem;background:#eef2e9}td:first-child{overflow-wrap:anywhere;max-width:275px}td button{font-weight:600;text-align:left;overflow-wrap:anywhere;display:block}tr[data-id]{cursor:pointer}tr[data-id]:hover{background:#f6faf3}.bad{color:#9e421f}.badge{display:inline-block;background:#e6f0e8;padding:4px 10px;border-radius:15px;font-size:.85rem;font-weight:600}.urgent{background:#ffefd6;color:#99461e}.empty{text-align:center;padding:56px 18px}.empty img{width:min(320px,100%);margin-bottom:20px}.empty p{max-width:460px;margin:14px auto}.muted{display:block;margin:4px 0}dialog{width:min(650px,96vw);max-width:96vw;padding:26px}dialog h2{overflow-wrap:anywhere;padding-right:25px;font-size:1.75rem}#close{top:0;right:0;margin:-6px -9px -36px 0}.group{border-block:1px solid #d1dcd6;padding:17px 0;margin:20px 0}.group p{margin:5px 0 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:.93rem;font-weight:500;min-width:0}textarea{resize:vertical;min-height:110px}.check{display:flex;gap:10px;align-items:start;margin:15px 0}.check input{width:19px;height:19px;flex:none;margin:1px 0;accent-color:#104637}#editor .pill{padding:10px 18px}.warning{font-size:.93rem;background:#ffefd6;padding:12px 15px;border-radius:12px}#notice{color:#91421a}select:disabled,input:disabled{opacity:.55}#msg{color:#99461e}summary{cursor:pointer}details{margin-top:22px;max-width:850px}.top p{margin:8px 0}.stamp{font-size:.82rem;letter-spacing:.12em;color:#ffda8b;text-transform:uppercase}
+@media(max-width:980px){.metrics{grid-template-columns:repeat(3,1fr);row-gap:20px}.metrics div{border:0}.metrics b{font-size:1.65rem}table,tbody,tr,td{display:block}thead{display:none}tr{padding:16px;border-bottom:1px solid #dce5df;display:grid;grid-template-columns:1fr 1fr;gap:10px}td{padding:0;border:0}td:first-child{grid-column:span 2;max-width:none}td:first-child button{font-size:1.06rem}td:last-child{justify-self:end;align-self:center}.top img{display:none}.metrics div{padding:0 12px}}
+@media(max-width:620px){main{padding-top:24px}.metrics{grid-template-columns:1fr 1fr;padding:20px 6px}.metrics div:last-child{grid-column:span 2}.stamp{display:none}header{gap:14px}header img{width:130px}header a{font-size:.84rem}.filter input{flex-basis:100%}.filter select{width:100%}.chip{font-size:.86rem;padding:8px 10px}.fields{grid-template-columns:1fr}dialog{padding:18px}.fields>*{max-width:100%}input,select,textarea{font-size:16px}}
+.briefing{background:#f2f1e7;padding:15px;margin-block:16px}.briefing li{margin-block:8px}@font-face{font-family:Caslon;src:url(/caslon.ttf);font-display:swap}body{background:url(/paper.svg),#faf6eb}main>.top h1,main h2,dialog h2{font-family:Caslon,Georgia,serif}main>.top img{mask:url(/wash.svg) center/100% 100% no-repeat}.metrics{border-radius:0;background:#e4ebdd}.frame{border-radius:0}header{background:#173f32}.chip{border-radius:3px}dialog{border-radius:4px}</style></head>
+<body><header><img src="/9.png" alt="Coconut Country Holidays"><span class="stamp">Private</span><a href="/mani?lang=de" lang="de">Deutsch</a><a href="/">Website</a><a href="/signout-with-chatgpt?return_to=%2Fmani" target="_top">Sign out</a></header>
+<main><div class="top"><div><small>Coconut Country Holidays</small><h1>Mani’s travel desk</h1><p>Enquiries and bookings from the last 90 days</p></div><img src="/sketch.webp" alt=""></div>
+<div class="metrics" id="metrics"></div><p id="funnel"></p><button class="link" id="outbox"></button>
+<div class="line"><h2>Enquiries</h2><button class="link" id="refresh">Refresh</button></div><div role="status" id="notice"></div>
+<div id="tabs"></div><div class="filter"><input type="search" placeholder="Search name, reference or email" aria-label="Search enquiries" id="search"><select id="stage" aria-label="Stage"><option value="">All stages</option></select><select id="lang" aria-label="Language"><option value="">Both languages</option><option value="de">German</option><option value="en">English</option></select><select id="sort" aria-label="Sort"><option value="next">Next action first</option><option value="new">Newest first</option><option value="travel">Travel month</option></select></div>
+<div class="frame" id="list" aria-live="polite"></div><div class="line"><span class="muted" id="count"></span><div class="flex"><button id="prevPage" class="link">Previous</button><button id="nextPage" class="link">Next</button></div></div>
+<details><summary>How priorities and conversions work</summary><p>Next action puts overdue and today’s follow-ups first, then unsent guides, high-priority leads, other open conversations and closed requests. Follow-up dates use India time. Schedule contact only about the requested service.</p><p>Each email address counts once as a lead. Conversion is the percentage of distinct leads with a booked request. Revenue adds the INR amounts of booked requests. Mark each booking once, even if a traveller contacted us several times. Only requests made in the last 90 days appear here. Keep permanent booking records separately.</p><p>Email links prepare a draft in your mail app. Send from info@coconutcountryholidays.com and record the action here after sending.</p></details></main>
+<dialog aria-labelledby="name"><button id="close" aria-label="Close">✕</button><form method="post" id="editor"></form></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const stages={new:'New',contacted:'Contacted',quoted:'Quoted',booked:'Booked',lost:'Lost'}
+const options=(obj,v)=>Object.entries(obj).map(([k,n])=>'<option value="'+k+'" '+(v===k?'selected':'')+'>'+n+'</option>').join('')
+$('#stage').innerHTML+=options(stages,'')
+let rows=[],tab='all',page=0,dirty=false,loading=false
+const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10)
+const dated=s=>s?new Date(s.length===10?s+'T00:00:00Z':s.includes('T')?s:s.replace(' ','T')+'Z').toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}):'—'
+const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v)
+const ok=r=>!!r.follow_up&&!r.withdrawn_at,open=r=>!['booked','lost'].includes(r.stage),due=r=>open(r)&&ok(r)&&r.due&&r.due<=today(),guide=r=>r.delivery==='queued',high=r=>open(r)&&ok(r)&&r.priority==='high'
+const sources={guide:'Guide',contact:'Contact',call:'Planning call',offer:'Offer',quote:'Quote request'}
+const source=document.createElement('select')
+source.setAttribute('aria-label','Source')
+source.innerHTML='<option value="">All sources</option>'+options(sources,'')
+$('#sort').before(source);source.onchange=reset
+const buckets={all:['All',()=>true],fresh:['Needs reply',r=>ok(r)&&r.stage==='new'&&!r.contacted_at],due:['Due now',due],guide:['Guides to send',guide],high:['High priority',high],active:['Can follow up',r=>ok(r)&&open(r)],won:['Booked',r=>r.stage==='booked']}
+function rank(r){return due(r)?0:guide(r)?1:high(r)?2:!open(r)?7:!ok(r)?6:r.priority==='low'?5:3}
+function draw(){
+ const pending=rows.filter(guide).length
+ $('#outbox').hidden=!pending
+ $('#outbox').textContent=(document.documentElement.lang==='de'?'Manueller Versand erforderlich · ':'Manual delivery needed · ')+pending
+ $('#outbox').onclick=()=>{source.value='';$('#search').value='';$('#stage').value='';$('#lang').value='';tab='guide';reset()}
+ 
+ const n=new Set(rows.map(r=>r.email)).size,won=rows.filter(buckets.won[1]),booked=new Set(won.map(r=>r.email)).size
+ $('#metrics').innerHTML=[['Unique leads',n],['Follow-ups due',rows.filter(due).length],['Booked leads',booked],['Conversion',n?Number((100*booked/n).toFixed(1))+'%':'—'],['Booked value',money(won.reduce((s,r)=>s+(r.amount||0),0))]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ $('#tabs').innerHTML=Object.entries(buckets).map(([k,[name,f]])=>'<button class="chip" data-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+name+' · '+rows.filter(f).length+'</button>').join('')
+ const search=$('#search').value.toLowerCase().trim(),sort=$('#sort').value
+ const list=rows.filter(r=>buckets[tab][1](r)&&(!source.value||source.value===r.source)&&(!$('#stage').value||r.stage===$('#stage').value)&&(!$('#lang').value||r.language===$('#lang').value)&&[r.id.slice(0,10),r.email,r.itinerary,r.interest,r.notes,r.brief?.preference,r.brief?.avoid.join(" ")].join(' ').toLowerCase().includes(search))
+ const cmp=(a,b,k)=>(a[k]||'zz').localeCompare(b[k]||'zz')
+ list.sort((a,b)=>(sort==='next'?rank(a)-rank(b)||cmp(a,b,'due'):sort==='travel'?cmp(a,b,'travel_month'):0)||b.created_at.localeCompare(a.created_at))
+ page=Math.min(page,Math.max(0,Math.ceil(list.length/20)-1))
+ $('#prevPage').hidden=!page;$('#nextPage').hidden=(page+1)*20>=list.length
+ $('#count').textContent=list.length?(page*20+1)+'–'+Math.min((page+1)*20,list.length)+' of '+list.length+' requests':'0 requests'
+ $('#list').innerHTML=list.length?'<table><thead><tr><th>Traveller</th><th>Trip</th><th>Stage</th><th>Follow-up</th><th>Guide</th><th></th></tr></thead><tbody>'+list.slice(page*20,page*20+20).map(r=>`<tr data-id="${r.id}"><td><button>${esc(r.email)}</button><span class="muted">${dated(r.created_at)} · ${r.language.toUpperCase()}</span></td><td>${esc(r.guide_path&&r.interest.split(' · ')[2]||r.interest)}<span class="muted">${sources[r.source]} · ${r.travel_month||'Flexible'}${r.trip_days?' · '+r.trip_days+' days':''}${r.travellers?' · '+r.travellers+' pax':''}</span></td><td><span class="badge">${stages[r.stage]}</span><span class="muted">${r.stage==='booked'&&r.amount!=null?money(r.amount):r.priority+' priority'}</span></td><td class="${due(r)?'bad':''}">${!ok(r)?'Guide only':!open(r)?'Closed':r.due?(due(r)?r.due===today()?'Today':'Overdue · ':'')+(r.due===today()?'':dated(r.due)):'Not scheduled'}</td><td><span class="badge ${guide(r)?'urgent':''}">${!r.guide_path?'—':guide(r)?'To send':r.delivery==='sent'?'Sent':'Accepted'}</span></td><td><button class="link">Open</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty"><img src="/sketch.webp" alt=""><h2>'+(rows.length?'No matching enquiries':'No enquiries yet')+'</h2><p>'+(rows.length?'Change a filter or clear your search.':'Online requests and contact preferences will appear here.')+'</p></div>'
+}
+function reset(){page=0;draw()}
+$('#tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;reset()}}
+$('#search').oninput=reset;for(let s of ['#lang','#stage','#sort'])$(s).onchange=reset
+$('#prevPage').onclick=()=>{page--;draw()};$('#nextPage').onclick=()=>{page++;draw()}
+async function load(msg=''){
+ if(loading||dialog.open)return
+ loading=true;$('#refresh').disabled=true;$('#notice').textContent='Loading enquiries…'
+ try{
+ let data=[]
+ for(let offset=0;;offset+=100){
+ const res=await fetch('/api/mani?offset='+offset,{cache:'no-store'})
+ if([401,403].includes(res.status)){location.reload();return}
+ if(!res.ok)throw Error()
+ const reply=await res.json(),batch=reply.rows
+ if(!offset){
+ const e=Object.fromEntries((reply.events||[]).map(x=>[x.event,x.total]))
+ $('#funnel').textContent=(document.documentElement.lang==='de'?'Vorgänge · Starts / Routen / WhatsApp-Klicks (keine Anfragen) · ':'Actions · Starts / routes / WhatsApp clicks (not enquiries) · ')+[e.start||0,e.result||0,e.whatsapp||0].join(' / ')
+ }
+ data.push(...batch);if(batch.length<100)break
+ }
+ rows=Array.from(new Map(data.map(r=>[r.id,r])).values());draw();$('#notice').textContent=msg
+ }catch{rows=[];draw();$('#list').textContent='Enquiries unavailable.';$('#metrics').replaceChildren();$('#notice').textContent='Unable to refresh. Please retry.'}
+ finally{loading=false;$('#refresh').disabled=false}
+}
+$('#refresh').onclick=()=>load()
+const dialog=$('dialog'),editor=$('#editor')
+function closeDesk(){if($('#save')?.disabled)return;if(!dirty||confirm('Discard unsaved changes?')){dirty=false;dialog.close()}}
+$('#close').onclick=closeDesk;dialog.oncancel=e=>{e.preventDefault();closeDesk()}
+$('#list').onclick=e=>{const id=e.target.closest('tr')?.dataset.id;if(id&&!loading)edit(rows.find(r=>r.id===id))}
+function edit(r){
+ const de=r.language==='de',allowed=ok(r),path=new URL(r.guide_path,location.origin)
+ if(r.guide_path&&(path.origin!==location.origin||path.pathname!=='/api/guide.pdf'))return
+ const mail=(subject,body)=>'mailto:'+encodeURIComponent(r.email).replace('%40','@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ const send=mail(de?'Ihr Kerala-Reiseführer':'Your Kerala guide',(de?'Guten Tag,\n\nhier können Sie Ihren persönlichen Reiseführer herunterladen.':'Hello,\n\nHere is the download link for your personal Kerala guide.')+'\n\n'+path.href+'\n\nCoconut Country Holidays')
+ const interest=r.brief?.preference||r.interest
+ const brief=r.guide_path&&interest.includes(' · ')?interest.split(' · '):null
+ const opening=r.brief?null:brief?(de?'Sie interessieren sich für '+brief[2]+'. Wie viel Zeit möchten Sie dort verbringen?':'You mentioned '+brief[1].toLowerCase()+'. Would you like more time in '+brief[2]+' for '+brief[3].toLowerCase()+'?'):null
+ const follow=!r.guide_path?mail(de?'Ihre Anfrage bei Coconut Country Holidays':'Your Coconut Country Holidays enquiry',de?'Guten Tag,\n\nvielen Dank für Ihre Anfrage.\n\n':'Hello,\n\nThank you for getting in touch.\n\n'):mail(de?'Ihre Kerala-Reise':'Planning your Kerala journey',(de?'Guten Tag,\n\nSie haben eine Reise durch Kerala geplant. Passt diese Aufteilung zu Ihren Wünschen?':'Hello,\n\nWould this split of nights work for your Kerala trip?')+(opening?'\n'+opening:'')+'\n\n'+r.itinerary+'\n\n'+(de?'Gerne passen wir die Route an und erstellen Ihnen ein Angebot.':'We can adjust the route and prepare a quote for your dates.')+'\n\nCoconut Country Holidays')
+ editor.innerHTML=`<small>${sources[r.source]} · #${r.id.slice(0,10).toUpperCase()} · ${de?'German':'English'} · ${dated(r.created_at)}</small><h2 id="name">${esc(r.email)}</h2><div class="group">${!r.guide_path?'<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.itinerary)+'</p>':`<strong>${esc(brief?brief[2]:r.interest)} · ${r.trip_days} days · ${r.travellers} travellers</strong>${brief?'<p class="muted">Travel inspiration</p><p>'+esc(brief[0])+' · '+esc(brief[1])+'</p><p><b>Plan around</b> '+esc(brief[3])+'</p>':''}<p>${r.travel_month||'Flexible dates'} · ${esc(r.pace)}</p><p>${esc(r.itinerary)}</p>${r.brief?`<div class="briefing"><b>Route decisions</b><p>${esc(r.brief.choices.join(' '))}</p><b>What to avoid</b>${r.brief.avoid.length?'<ul>'+r.brief.avoid.map((v,i)=>'<li><strong>'+esc(v)+'</strong> · '+esc(r.brief.advice[i])+'</li>').join('')+'</ul>':'<p>Nothing selected</p>'}</div>`:''}<div class="flex"><a class="link" href="${esc(path.href)}">Download PDF</a>${guide(r)?'<a class="pill gold" href="'+esc(send)+'">Draft guide email</a>':'<span class="badge">Guide '+(r.delivery==='sent'?'Sent':'Accepted')+'</span>'}</div>${guide(r)?'<label class="check"><input name="delivered" type="checkbox">I sent the requested guide</label>':''}`}</div>
+ <div class="fields"><label>Stage<select name="stage">${options(allowed?stages:Object.fromEntries(Object.entries(stages).filter(([k])=>['new','booked','lost',r.stage].includes(k))),r.stage)}</select></label><label>Priority<select name="priority">${options({high:'High',normal:'Normal',low:'Low'},r.priority)}</select></label>
+ <label id="value">Booking value (INR)<input type="number" min="0" max="10000000000" step="1" name="amount" value="${r.amount??''}"></label>
+ ${allowed?'<label id="schedule">Next follow-up · India<input type="date" name="due" value="'+(r.due||'')+'"></label>':''}
+ </div>
+ ${allowed?`<section id="follow"><div class="line"><p>${r.consent_version?.startsWith('guide-v1-')?'Follow-up permitted for Mani only':r.source==='guide'?'Team follow-up permitted':'Reply about this request only'}</p><a class="link" href="${esc(follow)}">Draft follow-up</a></div><span class="muted">Last contact · ${dated(r.contacted_at)}</span><label class="check"><input type="checkbox" name="contact">Record a personal follow-up today</label></section><label class="check"><input type="checkbox" name="withdraw">Record consent withdrawal for this email across existing requests</label>`:'<p class="warning">'+(r.withdrawn_at?'Consent withdrawn.':'Guide request only.')+' No sales follow-up permitted.</p>'}
+ <label>Private notes<textarea name="notes" maxlength="3000" placeholder="Preferences, quote details and next action">${esc(r.notes)}</textarea></label><p class="muted">Keep permanent booking records separately. Enquiries leave this dashboard after 90 days.</p><p id="msg" role="status"></p><div class="line"><button type="button" class="link" id="cancel">Cancel</button><button class="pill" id="save">Save changes</button></div>`
+ const field=k=>editor.elements.namedItem(k),checked=k=>!!field(k)?.checked
+ function sync(){
+ const stage=field('stage').value
+ $('#value').hidden=stage!=='booked'
+ if(allowed){$('#schedule').hidden=checked('withdraw')||['booked','lost'].includes(stage);$('#follow').hidden=$('#schedule').hidden}
+ }
+ sync();dirty=false;editor.oninput=()=>{dirty=true;sync()};$('#cancel').onclick=closeDesk
+ editor.onsubmit=async e=>{
+ e.preventDefault();const stage=field('stage').value,withdraw=checked('withdraw')
+ if(withdraw&&!confirm('Stop personal follow-ups and clear reminders for this email?'))return
+ const sendData={id:r.id,revision:r.revision,stage,priority:field('priority').value,due:allowed&&!$('#schedule').hidden?field('due').value||null:null,notes:field('notes').value,contact:allowed&&!$('#follow').hidden&&checked('contact'),withdraw,delivered:checked('delivered'),amount:stage==='booked'&&field('amount').value!==''?Number(field('amount').value):null}
+ $('#save').disabled=true;$('#cancel').disabled=true;$('#close').disabled=true
+ try{
+ const res=await fetch('/api/mani',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'save'},body:JSON.stringify(sendData)})
+ if(!res.ok){$('#msg').textContent=res.status===409?'This request changed. Close and refresh before editing.':res.status===400?'Check the stage, consent, date and value.':'Unable to save. Sign in again or retry.';return}
+ dirty=false;dialog.close();await load('Changes saved.')
+ }catch{$('#msg').textContent='Could not confirm the save. Refresh before retrying.'}finally{$('#save').disabled=false;$('#cancel').disabled=false;$('#close').disabled=false}
+ }
+ dialog.showModal();dialog.scrollTop=0
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+load()
+</script></body></html>

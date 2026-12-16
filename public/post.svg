@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 210 152" fill="none" stroke="#974221" stroke-width="1.6">
+<defs><path id="up" d="M25 77a52 52 0 0 1 104 0"/><path id="low" d="M16 77a61 61 0 0 0 122 0"/><path id="wave" d="M127 76c28-23 45 12 78-7"/></defs>
+<g transform="rotate(-13 77 77)"><circle cx="77" cy="77" r="70"/><circle cx="77" cy="77" r="66" stroke-width="2.5"/><circle cx="77" cy="77" r="45"/>
+<g font-family="Georgia,serif" font-size="15" font-weight="bold" letter-spacing="3.5" text-anchor="middle" fill="#974221" stroke="none"><text><textPath xlink:href="#up" startOffset="50%">KERALA</textPath></text><text font-size="13"><textPath xlink:href="#low" startOffset="50%">SOUTH INDIA</textPath></text><text x="21" y="82">✦</text><text x="134" y="82">✦</text></g>
+<circle cx="92" cy="65" r="10" fill="#974221"/>
+<path d="M42 84Q66 76 112 83M35 90Q62 87 76 90T118 88M48 96L101 96M58 101H87M61 82Q69 59 59 48Q66 64 57 82Z" fill="#974221"/>
+<path d="M60 51Q43 43 40 61Q47 52 60 51Q45 57 52 72Q52 59 60 51Q78 64 74 68Q78 55 60 51Q67 44 79 50Q74 37 60 51Q62 43 68 39Q60 37 60 51Q55 40 45 44Z" fill="#974221"/>
+</g><use xlink:href="#wave" y="-10"/><use xlink:href="#wave"/><use xlink:href="#wave" y="10"/><use xlink:href="#wave" y="20"/></svg>
