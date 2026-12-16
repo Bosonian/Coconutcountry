@@ -110,3 +110,34 @@ const event=event=>api(new Request('https://localhost/api/journey',{method:'POST
 assert.equal((await event('abc')).status,400)
 assert.equal((await event('whatsapp')).status,200)
 console.log('Edited itineraries, invalid stops, anonymous counters, mail retry and receipts passed')
+
+const mapXML=readFileSync('public/sitemap.xml','utf8')
+const urls=[...mapXML.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+const titles=new Set(),descriptions=new Set()
+assert.equal(new Set(urls).size,32)
+for(const url of urls){
+ const {origin,pathname}=new URL(url)
+ const src=readFileSync('public'+pathname+'index.html','utf8')
+ assert(!/[\u0d00-\u0d7f]|lang="ml"/.test(src))
+ assert.equal(src.match(/<h1[ >]/g)?.length,1)
+ assert.equal(src.match(/rel="canonical"/g)?.length,1)
+ assert(src.includes('rel="canonical" href="'+url+'"'))
+ const en=pathname.replace(/^\/de\//,'/')
+ for(const l of ['en','de','x-default']){
+ const dest=origin+(l==='de'?'/de':'')+en
+ assert(urls.includes(dest)&&src.includes('hreflang="'+l+'" href="'+dest+'"'))
+ }
+ titles.add(src.match(/<title>(.*?)<\/title>/)[1])
+ descriptions.add(src.match(/name="description" content="([^"]+)"/)[1])
+ const data=JSON.parse(src.match(/application\/ld\+json">([^<]+)</)[1])
+ assert(data['@graph'].some(n=>n.url===url&&n.inLanguage))
+ assert.equal(JSON.parse(src.match(/id="catalogue">([^<]+)</)[1]).length,6)
+ if(en==='/offers/')assert.equal(src.match(/<article>/g).length,6)
+ for(const [,href] of src.matchAll(/href="(\/[^"]*)"/g)){
+ const p=href.split(/[?#]/)[0]
+ if(p.endsWith('/'))assert(urls.includes(origin+p),p)
+ }
+}
+assert.equal(titles.size,32);assert.equal(descriptions.size,32)
+assert(readFileSync('public/robots.txt','utf8').includes(new URL(urls[0]).origin+'/sitemap.xml'))
+console.log('32 pages passed canonical, hreflang, metadata, structured data and internal link checks')

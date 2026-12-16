@@ -1,7 +1,10 @@
 const fs=require('fs')
+const seo=require('./seo.cjs')
 const tpl=fs.readFileSync('template.html','utf8')
 const names=['home','story','trips','offers','moments','blog','contact','plan','munnar','houseboat','varkala','kovalam','marari','kumarakom','fort-kochi','thekkady']
+seo.crawl(names)
 for(const de of [false,true]){
+const offers=require("./offers.cjs")(de)
 const t=(a,b)=>de?b:a,lang=t('en','de'),prefix=de?'/de/':'/',url=i=>prefix+(i?names[i]+'/':'')
 const link=(i,text,cl='pill')=>`<a class="${cl}" href="${url(i)}">${text}</a>`
 const labels=t(['Home','Our story','Journeys','Offers','Moments','Journal','Contact','Plan my trip'],['Startseite','Über uns','Reisen','Angebote','Momente','Journal','Kontakt','Reise planen'])
@@ -87,11 +90,11 @@ if(!i){
 html=html.replace(/<footer>.*?<\/footer>/,`<footer><div class="wrap"><a href="${url(0)}" class="wordmark">${mark}</a><div><a href="${url(0)}#finder">Find My Kerala</a>${link(1,labels[1],'')}${link(2,labels[2],'')}${link(3,labels[3],'')}</div><div>${link(4,labels[4],'')}${link(5,labels[5],'')}${link(6,labels[6],'')}${link(7,labels[7],'')}</div><div><a href="mailto:info@coconutcountryholidays.com">info@coconutcountryholidays.com</a><a href="tel:+916282554747">+91 62825 54747</a><a href="${other+path}">${de?'English':'Deutsch'}</a></div></div></footer>`)
 
 html=html.replaceAll("/style.css","/style.css?v=8").replaceAll("/finder.js","/finder.js?v=13").replaceAll("/app.js","/app.js?v=16")
-const ml=['മൂന്നാർ','ആലപ്പുഴ','വർക്കല','കോവളം','മാരാരി','കുമരകം','ഫോർട്ട് കൊച്ചി','തേക്കടി']
+const region=seo.labels.map(pair=>pair[Number(de)])
 html=html.replace('</head>','<link rel="stylesheet" href="/journal.css?v=16"></head>')
 if(!i)html=html.replace('<h1>Find My Kerala','<div class="bookstamp">'+t('The Kerala Travel Journal','Das Kerala-Reisetagebuch')+'</div><h1>Find My Kerala')
-if(i>=8)html=html.replace('<h1>',`<span class="local" lang="ml">${ml[i-8]}</span><h1>`)
-if(i===5)articles.forEach(([,name],k)=>{html=html.replace('<h3>'+name+'</h3>',`<h3>${name}</h3><span class="local" lang="ml">${ml[k]}</span>`)})
+if(i>=8)html=html.replace('<h1>',`<span class="local">${region[i-8]}</span><h1>`)
+if(i===5)articles.forEach(([,name],k)=>{html=html.replace('<h3>'+name+'</h3>',`<h3>${name}</h3><span class="local">${region[k]}</span>`)})
 if(!i||i===3)html=html.replace('</span></span></div></div>\n<main','</span></span><span class="coordinate"></span></div></div>\n<main')
 if(!i)html=html.replace('<section class="split founder">','<svg class="routeTrail" aria-hidden="true" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M25 51 C156 98 324 -28 461 30 S658 72 673 40 C690 -9 614 21 663 44 S831 11 975 26"/><circle cx="25" cy="51" r="4" fill="#ad572e"/><circle cx="975" cy="26" r="4" fill="#ad572e"/></svg><section class="split founder">')
 const active=i>=8?5:i
@@ -115,12 +118,12 @@ html=html.replace(/<nav[\s\S]*?<\/nav>/,desktop).replace(/<button id="menu".*?<\
  .replace('<dialog ',dock+'<dialog ').replace('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 const atlasNames=['Kumarakom','Munnar','Fort Kochi','Marari','Thekkady','Marari','Alappuzha','Varkala','Kovalam']
 const plate=['g26',12,'kochilanes','g28','g7',11,'backwaters',16,'g33']
-const localNames=['കുമരകം','മൂന്നാർ','ഫോർട്ട് കൊച്ചി','മാരാരി','തേക്കടി','മാരാരി','ആലപ്പുഴ','വർക്കല','കോവളം']
+const localNames=[5,0,6,4,7,4,1,2,3].map(n=>region[n])
 const short=t(['Watch the canoes pass before breakfast.','Follow the mist along a ridge of tea.','Take the long way to lunch through the spice shops.','Make space for a morning of Ayurveda.','Listen for birds in the forest canopy.','Walk barefoot past the fishing boats.','Trade the main channel for a narrow canal.','Stay on the cliff path until sunset.','Trace the bay towards the lighthouse.'],['Vor dem Frühstück ziehen die Kanus vorbei.','Folgen Sie dem Nebel über die Teehügel.','Zum Mittagessen durch die Gewürzgassen.','Ein Vormittag für Ayurveda.','Lauschen Sie den Vögeln in den Baumkronen.','Barfuß an den Fischerbooten vorbei.','Vom breiten Wasserweg in einen stillen Kanal.','Bleiben Sie bis zum Sonnenuntergang auf dem Klippenweg.','Folgen Sie der Bucht zum Leuchtturm.'])
 const savePlace=k=>`<button class="pinPlace" data-pin="${k}" aria-label="${t('Save ','Merken · ')+atlasNames[k]}" aria-pressed="false"><i data-i="heart"></i></button>`
 const pickPlace=k=>`<a class="link" data-pick="${k}" href="${url(0)}?place=${k}#finder">${t('Start here','Hier beginnen')} →</a>`
 if(i===0){
- const feature=k=>`<figure class="plate"><a href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}"><img loading="lazy" src="/${plate[k]}.webp" alt=""><figcaption><span class="local" lang="ml">${localNames[k]}</span><h3>${atlasNames[k]}</h3><p>${short[k]}</p></figcaption></a><div>${pickPlace(k)}${savePlace(k)}</div></figure>`
+ const feature=k=>`<figure class="plate"><a href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}"><img loading="lazy" src="/${plate[k]}.webp" alt=""><figcaption><span class="local">${localNames[k]}</span><h3>${atlasNames[k]}</h3><p>${short[k]}</p></figcaption></a><div>${pickPlace(k)}${savePlace(k)}</div></figure>`
  const atlas=`<section class="atlas" id="places"><h2>${t('Which Kerala will stay with you?','Welches Kerala bleibt Ihnen in Erinnerung?')}</h2><p>${t('Keep the places you love with the heart. We’ll use your collection to sketch a route.','Merken Sie sich Ihre Lieblingsorte mit dem Herz. Aus Ihrer Sammlung entsteht eine erste Route.')}</p><div class="plates">${[1,6,2,7,4,0,5,8].map(feature).join('')}</div><button class="pill" data-collection>${t('Open my collection','Meine Sammlung öffnen')}</button></section>
  <section class="fieldnotes"><h2>${t('An hour to remember','Eine Stunde, die bleibt')}</h2><div>${[0,2,3].map((k,j)=>`<div><a href="/${de?'de/':''}?place=${k}#finder"><span>${['07:00','12:30','16:00'][j]}</span>${t(['A canoe on the lake','A food walk in Fort Kochi','Ayurveda by the coast'],['Im Kanu auf dem See','Ein kulinarischer Spaziergang','Ayurveda am Meer'])[j]} ↗</a>${savePlace(k)}</div>`).join('')}</div></section>
  <section class="routes"><h2>${t('Journeys to make your own','Reisen nach Ihren Wünschen')}</h2><div>${journeys.slice(0,3).map(([img,n],j)=>`<a href="${url(7)}?trip=${j}"><img loading="lazy" src="/${img}.webp" alt=""><span>${n}</span><u>${labels[7]}</u></a>`).join('')}</div></section>
@@ -134,6 +137,7 @@ if(i>=8){
 }
 const chatLabel=t('Chat on WhatsApp','Auf WhatsApp schreiben'),upLabel=t('Back to top','Nach oben')
 html=html.replace('<dialog ',`<div class="quick"><button id="toTop" hidden title="${upLabel}" aria-label="${upLabel}">${glyph('M5 12l7-7 7 7M12 5v15')}</button><a id="chat" aria-label="${chatLabel}" title="${chatLabel}" href="https://wa.me/916282554747?text=${encodeURIComponent(t('Hello, I’d like to plan a trip to Kerala.','Guten Tag, ich möchte eine Reise nach Kerala planen.'))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 17.2A10 10 0 1 1 7 20.7L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.6q-2 1-1 4.1 2.2 5 7.3 6.1 3 .3 3.2-2.4l-3.1-1.6-1.3 1.4q-2.5-1.1-3.5-3.4l1-1.4L9.3 6.6Z"/></svg></a></div><dialog `).replaceAll('v=16','v=17').replace('finder.js?v=13','finder.js?v=17')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=18')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }

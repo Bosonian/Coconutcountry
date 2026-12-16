@@ -2,14 +2,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const paths={heart:'M20.8 4.7a5.6 5.6 0 0 0-7.9 0l-.9.9-.9-.9a5.6 5.6 0 0 0-7.9 7.9L12 21l8.8-8.4a5.6 5.6 0 0 0 0-7.9Z',menu:'M2 6h20M2 12h20M2 18h20',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',close:'M5 5l14 14m0-14L5 19',pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',sun:'M1 17h22M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M2 8l3 3M22 8l-3 3M6 4l1 2M18 4l-1 2',tour:'M2 20 9 5l5 10 3-6 6 11ZM6 12l3 1 3-1',leaf:'M12 20C3 20 2 14 2 9c6 0 10 5 10 11Zm0 0c9 0 10-6 10-11-6 0-10 5-10 11ZM7 10q0-4 5-8 5 4 5 8',map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
 all('i').forEach(e=>e.innerHTML=icon(e.dataset.i))
-const offers=[
-[2,12,1,'7 days','Kerala in Seven Days','Kochi, Munnar, Thekkady and a night on the backwaters of Kumarakom.','₹49,250','per person','Based on two travellers. Also listed at €464 or $519 per person.',['Four-star hotels with breakfast','Premium houseboat stay with all three meals','Private air-conditioned car, chauffeur and sightseeing']],
-[5,'spa',2,'Wellness','Ayurvedic Wellness Escape','Combine daily Ayurvedic care with private cultural excursions.','$69','per person / day','Based on two travellers.',['Daily consultations and personalised Ayurvedic treatments','Three or four-star accommodation with breakfast','Transfers for treatments and a private car for cultural outings']],
-[4,11,1,'Flexible dates','Private Kerala Tour','Choose your own mix of tea country, backwaters and time on the coast.','$69','per person / day','Based on two travellers.',['Four-star stays and your own car with a driver','Choose stops including Kochi, Munnar, Thekkady and Trivandrum','Add a backwater stay in Alappuzha or Kumarakom, or beach days in Marari or Varkala']],
-[3,13,1,'Luxury','Kerala in Luxury','Pair a heritage stay or private villa with a cruise on a luxury houseboat.','On request','','Ask for a quote based on your dates and choice of stays.',['Choose from heritage homes, pool villas, hill resorts and houseboats','Personal itinerary and chauffeur-driven transport','Individual trip coordination and round-the-clock support']],
-[6,'spa2',2,'Full board','Luxury Ayurveda Retreat','Stay by the sea with Ayurvedic treatments, yoga and cultural day trips.','$165','per person / day','Based on two travellers.',['Heritage resort with pool and seaside setting','Daily consultations and an individual treatment plan','Three Ayurvedic meals a day, herbal juices and tea','Group yoga, meditation and private cultural excursions']],
-[1,16,3,'Planning service','Plan My Kerala Trip','Get a personal itinerary shaped around your interests, travel style and budget.','$29','planning fee','Also listed at ₹2,690. This fee covers planning.',['A tailor-made route and advice from a local travel planner','Hotel recommendations on request','A car, driver and other travel services can be arranged separately']]
-]
+const offers=JSON.parse($('#catalogue').textContent)
 const de=document.documentElement.lang==='de',t=(a,b)=>de?b:a,root=de?'/de/':'/'
 const params=new URLSearchParams(location.search)
 all('.languages a').forEach(a=>a.href+=location.search+location.hash)
@@ -19,14 +12,6 @@ document.addEventListener('click',e=>{
  try{sessionStorage.setItem('keralaOffset',String(Math.max(0,Math.round(-$('#quiz').getBoundingClientRect().top))))}catch{}
  }
 })
-if(de)offers.splice(0,6,
-[2,12,1,'7 Tage','Kerala in sieben Tagen','Über Kochi, Munnar und Thekkady nach Kumarakom mit einer Nacht auf dem Hausboot.','49.250 ₹','pro Person','Bei zwei Reisenden. Auch mit 464 € oder 519 US-Dollar pro Person angegeben.',['Vier-Sterne-Hotels mit Frühstück','Übernachtung auf einem Premium-Hausboot mit Vollpension','Privater klimatisierter Wagen mit Fahrer und individuelle Besichtigungen']],
-[5,'spa',2,'Wellness','Ayurveda-Auszeit','Verbinden Sie tägliche Ayurveda-Anwendungen mit privaten Kulturausflügen.','69 US$','pro Person und Tag','Bei zwei Reisenden.',['Tägliche ärztliche Beratung und individuelle Ayurveda-Anwendungen','Drei- oder Vier-Sterne-Unterkunft mit Frühstück','Transfers zu den Anwendungen und Privatwagen für Ausflüge']],
-[4,11,1,'Flexible Reisedauer','Private Kerala-Rundreise','Kombinieren Sie Teeberge, Backwaters und Strandtage nach Ihren Wünschen.','69 US$','pro Person und Tag','Bei zwei Reisenden.',['Vier-Sterne-Unterkünfte und privater Wagen mit Fahrer','Mögliche Stationen sind Kochi, Munnar, Thekkady und Trivandrum','Ergänzen Sie die Reise um Alappuzha oder Kumarakom sowie Strandtage in Marari oder Varkala']],
-[3,13,1,'Luxus','Kerala mit Stil','Kombinieren Sie eine historische Residenz oder Privatvilla mit einer Fahrt auf einem luxuriösen Hausboot.','Auf Anfrage','','Der Preis richtet sich nach Reisedaten und Unterkunft.',['Historische Häuser, Villen mit Pool, Bergresorts und Hausboote','Individuelle Route und Privatwagen mit Fahrer','Persönliche Betreuung rund um die Uhr']],
-[6,'spa2',2,'Vollpension','Ayurveda am Meer','Genießen Sie eine Auszeit mit Ayurveda, Yoga und Kulturausflügen.','165 US$','pro Person und Tag','Bei zwei Reisenden.',['Traditionelles Resort am Meer mit Pool','Tägliche Beratung und individueller Behandlungsplan','Drei ayurvedische Mahlzeiten täglich, Kräutersäfte und Tee','Yoga in der Gruppe, Meditation und private Kulturausflüge']],
-[1,16,3,'Reiseplanung','Ihr Reiseplan für Kerala','Eine persönliche Route, abgestimmt auf Ihre Interessen und Ihr Budget.','29 US$','Planungspauschale','Alternativ 2.690 ₹. Der Preis gilt nur für die Planung.',['Individuelle Route und Beratung vor Ort','Hotelempfehlungen auf Wunsch','Wagen, Fahrer und weitere Leistungen separat buchbar']])
-
 const filters=de?['Alle','Rundreisen','Ayurveda','Planung']:['All offers','Tours','Ayurveda','Planning']
 const pinNames=['Kumarakom','Munnar','Fort Kochi',t('Marari · Ayurveda','Marari · Ayurveda'),'Thekkady','Marari','Alappuzha','Varkala','Kovalam']
 const pinPaths=['kumarakom','munnar','fort-kochi','marari','thekkady','marari','houseboat','varkala','kovalam']

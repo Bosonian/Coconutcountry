@@ -11,6 +11,10 @@ export default {
   try{return await api(request,env)}catch{return Response.json({result:'error'},{status:503,headers:{'cache-control':'no-store'}})}
  }
  const key='../public'+url.pathname.replace(/(\/index\.html|\/)$/,'')+'/index.html'
+ if(typeof pages[key]==='string'&&url.pathname.endsWith('/index.html')){
+  url.pathname=url.pathname.slice(0,-10)
+  return Response.redirect(url.toString(),301)
+ }
  if(typeof pages[key]==='string')return new Response(pages[key] as string,{headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-cache, must-revalidate','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'" }})
  return new Response('Not found',{status:404})
  }
