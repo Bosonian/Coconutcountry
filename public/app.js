@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"]')&&!
 let saved=new Set(),slide=0
 try{saved=new Set(JSON.parse(localStorage.keralaSaved||'[]').filter(i=>offers[i]))}catch{}
 function carousel(n){
-slide=(n+3)%3;all('.scene').forEach((e,i)=>e.classList.toggle('active',i===slide))
+slide=(n+3)%3;$('.hero').dataset.scene=[6,1,7][slide];all('.scene').forEach((e,i)=>e.classList.toggle('active',i===slide))
 $('#loc').textContent=(de?['Backwaters von Alleppey','Teegärten von Munnar','Strand von Varkala']:['Alleppey Backwaters','Munnar Tea Gardens','Varkala Beach'])[slide]
 if($('.coordinate'))$('.coordinate').textContent=['9.49° N  76.33° E','10.09° N  77.06° E','8.74° N  76.70° E'][slide]
 $('#dots').innerHTML=[0,1,2].map(i=>'<span class="'+(i===slide?'on':'')+'"></span>').join('')
@@ -93,7 +93,7 @@ if($('#dots')){
  hero.addEventListener('focusin',e=>{
   if(e.target.matches(':focus-visible')&&e.target!==togglePlay){paused=true;schedule()}
  })
- for(const region of [controls,$('#begin a')].filter(Boolean)){
+ for(const region of [hero]){
   region.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}})
   region.addEventListener('pointerleave',()=>{if(hover){hover=false;schedule()}})
  }

@@ -61,6 +61,7 @@ ${plan?`<label class="wide">${labels[2]}<select name="${t('Trip','Reise')}"><opt
 }
 for(let i=0;i<names.length;i++){
 let [img,title,desc,eyebrow]=heads[i],other=de?'/':'/de/', path=(i?names[i]+'/':'')
+if(i===3)img='g31'
 if(i===2)eyebrow=t('India','Indien')
 if(i===0)eyebrow=t('Kerala, India','Kerala, Indien')
 let html=tpl.replace('lang="en"','lang="'+lang+'"').replace(/<title>.*?<\/title>/,`<title>${i===0?"Find My Kerala":title} | Coconut Country Holidays</title><link rel="alternate" hreflang="en" href="/${path}"><link rel="alternate" hreflang="de" href="/de/${path}">`).replace(/name="description" content="[^"]+"/,`name="description" content="${desc}"`).replaceAll('src="9.png"','src="/9.png"').replace('href="7.png"','href="/7.png"').replace('href="style.css"','href="/style.css"').replace('<body>',`<body data-page="${names[i]}">`).replace('https://coconutcountryholidays.com/',url(0))
@@ -96,7 +97,10 @@ if(!i)html=html.replace('<h1>Find My Kerala','<div class="bookstamp">'+t('The Ke
 if(i>=8)html=html.replace('<h1>',`<span class="local">${region[i-8]}</span><h1>`)
 if(i===5)articles.forEach(([,name],k)=>{html=html.replace('<h3>'+name+'</h3>',`<h3>${name}</h3><span class="local">${region[k]}</span>`)})
 if(!i||i===3)html=html.replace('</span></span></div></div>\n<main','</span></span><span class="coordinate"></span></div></div>\n<main')
-if(!i)html=html.replace('<section class="split founder">','<svg class="routeTrail" aria-hidden="true" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M25 51 C156 98 324 -28 461 30 S658 72 673 40 C690 -9 614 21 663 44 S831 11 975 26"/><circle cx="25" cy="51" r="4" fill="#ad572e"/><circle cx="975" cy="26" r="4" fill="#ad572e"/></svg><section class="split founder">')
+// A fixed-size arrowhead stays legible when the route contracts on phones.
+const trail='<div class="routeTrail" aria-hidden="true"><svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 49 C156 98 324 -28 461 30 S658 72 673 40 C690 -9 614 21 663 44 S842 21 1000 32"/></svg></div>'
+if(!i)html=html.replace('<section class="split founder">',trail+'<section class="split founder">')
+else html=html.replace('<section class="invite">',trail+'<section class="invite">')
 const active=i>=8?5:i
 const current=k=>active===k?' aria-current="page"':''
 const item=k=>`<a href="${url(k)}"${current(k)}>${labels[k]}</a>`
@@ -196,7 +200,12 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=25')
+if(i){
+ const scene=[0,1,4,6,5,1,5,0,1,6,7,8,5,0,2,4][i]
+ html=html.replace('<div class="hero">',`<div class="hero" data-scene="${scene}">`)
+ .replace('src="/sketch.webp" alt="">','src="/'+(i>=8?'13':'12')+'.webp" loading="lazy" alt="">')
+}
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=26')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }
