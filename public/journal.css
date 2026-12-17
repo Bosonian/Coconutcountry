@@ -197,8 +197,14 @@ body[data-page=home] .mast header .gold:hover{color:#102b27;background:#f4d396}
 .invitation{padding-left:2%;position:relative;z-index:1}
 .imprint{display:flex;align-items:center;gap:12px;color:#ffdc9f;text-transform:uppercase;letter-spacing:.18em;font:600 clamp(10px,.87vw,14px)/1.4 DM,sans-serif}
 .imprint img{width:34px;height:34px}
-.voyage h1{font:400 clamp(88px,8.35vw,145px)/.87 var(--serif);letter-spacing:-.048em;color:inherit;margin:32px 0 25px}
-.voyage em{display:block;color:#ffdc9f;font-style:italic;letter-spacing:-.04em}
+.journeyTitle{font:500 min(5.2vw,87px)/1 DM,sans-serif;letter-spacing:-.065em;color:#fffbef;margin:28px 0 24px}
+.journeyTitle em{display:block;width:fit-content;font:700 min(9vw,150px)/1 DM,sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:#ffdc9f;margin:.04em 0 0 -.044em}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ @media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+  .journeyTitle em{background:linear-gradient(#fff4d8 5%,#ffe4afa8 38%,#ffe2a37d 76%,#ffe4a5b0),url(/13.webp) center 36%/cover;background-color:#ffdc9f;background-blend-mode:screen,normal;background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px #081e1a70)}
+  .journeyTitle em::selection{background:#173f32;color:#fffdf2}
+ }
+}
 .invitation p{font-size:clamp(17px,1.3vw,22px);max-width:22em;line-height:1.55;margin:0 6% 30px 0;color:#fffcf1}
 .discover{background:#f6d098;color:#112d26;padding:16px 24px;gap:26px;font-size:1rem;font-weight:600;max-width:max-content;border-radius:4px;transition:background .3s}
 .discover svg{width:23px;transition:transform .35s}
@@ -239,7 +245,7 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
 .opening>img,.founder img,.read img,.tile figure img,.portrait img,.brief img,.interests img,.routes img,.plate>a img,#grid article figure>img{mask:none;-webkit-mask:none}
 @media(min-width:801px) and (max-width:1100px){
  .stage{width:94%;grid-template-columns:39% 61%;min-height:545px}
- .voyage h1{font-size:8.6vw}
+ .journeyTitle{font-size:5.7vw}
  .invitation p{font-size:16px}
  .fan{aspect-ratio:1.48;--w:40%}
  .leafTitle strong{font-size:2.62vw}
@@ -252,8 +258,9 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
  .invitation{text-align:center;padding:0 14px}
  .imprint{justify-content:center;font-size:10px;gap:8px;letter-spacing:.14em}
  .imprint img{width:25px;height:25px}
- .voyage h1{font-size:clamp(42px,12.7vw,81px);line-height:1.04;margin:12px auto}
- .voyage em{display:inline}
+ .voyage .imprint{display:none}
+ .journeyTitle{font-size:min(9vw,49px);margin:0 auto 12px}
+ .journeyTitle em{font-size:min(21vw,116px);margin:.03em auto 0;padding-right:.05em}
  .invitation p{max-width:25em;font-size:clamp(14px,3.95vw,17px);margin:0 auto 17px;line-height:1.42;text-wrap:balance}
  .discover{margin:auto;min-height:45px;padding:11px 18px;font-size:14px;gap:15px}
  .reel{width:min(100%,570px);padding:0}
@@ -293,7 +300,8 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
 }
 @media(max-height:705px) and (max-width:800px){
  .stage{gap:14px;padding-top:16px}
- .voyage h1{margin:6px auto;font-size:clamp(39px,12vw,57px)}
+ .journeyTitle{margin:0 auto 8px;font-size:min(8vw,32px)}
+ .journeyTitle em{font-size:min(19vw,72px)}
  .invitation p{margin-bottom:12px;font-size:14px}
  .fan{height:clamp(190px,33svh,232px);--w:min(52%,174px)}
  .transport{margin-top:8px}
@@ -401,3 +409,11 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
  }
 }
 .plate[data-scene="5"] .landscape:after{background:linear-gradient(180deg,#03191788,#051e2066 25%,#051d217a 53%,#031513d9 100%)}
+/* Keep playback controls clear of the mobile dock on shorter screens. */
+@media(max-height:810px) and (max-width:800px){
+ .journeyTitle{display:flex;align-items:baseline;justify-content:center;gap:.22em;font-size:min(8vw,36px);margin:0 auto 10px}
+ .journeyTitle em{margin:0;font-size:min(15vw,70px)}
+ .stage{gap:14px;padding-top:16px}
+ .fan{height:clamp(170px,31svh,228px);--w:min(52%,174px)}
+ .transport{margin-top:8px}
+}

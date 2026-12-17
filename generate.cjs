@@ -163,7 +163,7 @@ if(i===0){
  <div class="scenery" aria-hidden="true">${backdrops}</div>
  <div class="stage">
  <div class="invitation"><div class="imprint"><img src="/compass.svg" alt="">${t('The Kerala Travel Journal','Das Kerala-Reisetagebuch')}</div>
- <h1>Find My <em>Kerala</em></h1>
+ <h1 class="journeyTitle">Find My <em>Kerala</em></h1>
  <p>${title} ${desc}</p>
  <a href="#finder" class="discover">${t('Discover my Kerala','Mein Kerala entdecken')}${glyph('M2 12h19m-7-7 7 7-7 7')}</a></div>
  <div class="reel" role="group" aria-roledescription="${t('carousel','Karussell')}" aria-label="${t('Kerala destinations','Reiseziele in Kerala')}">
@@ -176,7 +176,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=22')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=23')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }
