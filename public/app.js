@@ -242,6 +242,7 @@ form.hidden=false
 
 if($('.voyage')){
  const stage=$('.voyage'),fan=$('.fan'),cards=all('.leaf'),views=all('.vista'),ticks=all('.ticks span')
+ const word=stage.querySelector('.journeyTitle em')
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),play=$('#autoplay'),heart=$('.keepView')
  let current=0,stopped=motion.matches,onScreen=true,held=false,timer,down,swipeUntil=0,settled=0,layer=0
  function schedule(){
@@ -268,6 +269,12 @@ if($('.voyage')){
   current=next
   settled=performance.now()+(motion.matches?0:880)
   layer=1-layer
+  // Both exposures share the slideshow clock and reuse the decoded card.
+  const key=Number(cards[current].dataset.key)
+  stage.dataset.place=key
+  word.style.setProperty(layer?'--second':'--first','url("'+photo.src+'")')
+  word.style.setProperty(layer?'--second-y':'--first-y',['49%','46%','51%','','58%','62%','63%','48%','44%'][key])
+  word.classList.toggle('alternate',!!layer)
   views[layer].src=photo.src
   views[layer].classList.add('selected')
   views[1-layer].classList.remove('selected')
@@ -279,13 +286,12 @@ if($('.voyage')){
 
    ticks[j].classList.toggle('lit',!pos)
   })
-  const key=Number(cards[current].dataset.key)
   heart.dataset.pin=key
   heart.setAttribute('aria-label',t('Save ','Merken · ')+pinNames[key])
   pinSync()
   $('.number').textContent=String(current+1).padStart(2,'0')
   schedule()
-  $('.spoken').textContent=pinNames[key]
+  $('.spoken').textContent=pinNames[key]+' · '+cards[current].querySelector('.leafTitle span').textContent
   if(transfer)cards[current].focus({preventScroll:true})
  }
  $('#rewind').onclick=()=>shift(-1)
@@ -315,9 +321,9 @@ if($('.voyage')){
  $('.reel').addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowRight'?1:-1)}
  })
- stage.addEventListener('focusin',e=>{if(e.target!==play&&e.target.matches(':focus-visible')){stopped=true;schedule()}})
+ stage.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){stopped=true;schedule()}})
  stage.addEventListener('pointerdown',e=>{if(!play.contains(e.target)){stopped=true;schedule()}})
- for(const el of [heart,$('.transport'),$('.discover')]){
+ for(const el of [$('.voyage .reel'),$('.discover')]){
   el.onpointerenter=e=>{if(e.pointerType==='mouse'){held=true;schedule()}}
   el.onpointerleave=()=>{if(held){held=false;schedule()}}
  }

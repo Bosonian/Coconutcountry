@@ -151,20 +151,40 @@ html=html.replace('<dialog ',`<div class="quick"><button id="toTop" hidden title
 if(i===0){
  const order=[1,6,7,0,8,4,5,2]
  const shots=['g26','12','kochilanes','','g7','11','g4','16','g33']
- const locationPair=['9.59° N  76.43° E','10.09° N  77.06° E','9.97° N  76.23° E','','9.53° N  77.20° E','9.60° N  76.30° E','9.49° N  76.33° E','8.74° N  76.70° E','8.40° N  76.98° E']
+ const questions=t([
+  'What would a morning without a clock feel like?',
+  'When was the last time you woke up above the clouds?',
+  'What if getting lost was the best part of the day?',
+  '',
+  'When was the last time you listened to a forest?',
+  'When did you last walk barefoot with nowhere to be?',
+  'What if you let the world slow down for a while?',
+  'When did you last stay until the sun disappeared?',
+  'When did you last let the ocean decide your plans?'
+ ],[
+  'Wie wäre ein Morgen ohne Blick auf die Uhr?',
+  'Wann sind Sie zuletzt über den Wolken aufgewacht?',
+  'Was, wenn der schönste Weg ein Umweg wäre?',
+  '',
+  'Wann haben Sie zuletzt dem Wald zugehört?',
+  'Wann sind Sie zuletzt barfuß und ohne Ziel losgelaufen?',
+  'Was, wenn sich die Welt für eine Weile langsamer dreht?',
+  'Wann haben Sie zuletzt die Sonne im Meer versinken sehen?',
+  'Wann durfte zuletzt das Meer Ihren Tag bestimmen?'
+ ])
  const explore=t('Explore ','Entdecken Sie ')
  const backdrops='<img class="vista selected" src="/12.webp" alt="" fetchpriority="high"><img class="vista" src="/12.webp" alt="">' 
  const panels=order.map((k,j)=>{
   const pos=j>4?j-8:j
   const label=atlasNames[k]
-  return `<a class="leaf" data-offset="${pos}" data-key="${k}" href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}" aria-label="${explore+label}" ${j?'tabindex="-1" aria-hidden="true"':''}><img draggable="false" alt="" src="/${shots[k]}.webp" fetchpriority="${!j?'high':Math.abs(pos)>2?'low':'auto'}"><span class="geoPair">${locationPair[k]}</span><span class="leafTitle"><span>${localNames[k]}</span><strong>${label}</strong></span>${glyph('M5 19 19 5M6 5h13v13')}</a>`
+  return `<a class="leaf" data-offset="${pos}" data-key="${k}" href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}" aria-label="${explore+label}" aria-describedby="thought-${k}" ${j?'tabindex="-1" aria-hidden="true"':''}><img draggable="false" alt="" src="/${shots[k]}.webp" fetchpriority="${!j?'high':Math.abs(pos)>2?'low':'auto'}"><span class="leafTitle"><strong>${label}</strong><span id="thought-${k}">${questions[k]}</span></span>${glyph('M5 19 19 5M6 5h13v13')}</a>`
  }).join('')
- const copy=`<section class="voyage" aria-label="${t('Discover Kerala','Kerala entdecken')}">
+ const copy=`<section class="voyage" data-place="1" aria-label="${t('Discover Kerala','Kerala entdecken')}">
  <div class="scenery" aria-hidden="true">${backdrops}</div>
  <div class="stage">
- <div class="invitation"><div class="imprint"><img src="/compass.svg" alt="">${t('The Kerala Travel Journal','Das Kerala-Reisetagebuch')}</div>
- <h1 class="journeyTitle">Find My <em>Kerala</em></h1>
- <p>${title} ${desc}</p>
+ <div class="invitation"><div class="imprint">${t('If not now, then when?','Wenn nicht jetzt, wann dann?')}</div>
+ <h1 class="journeyTitle">Find My <em>Kerala<span aria-hidden="true" data-word="Kerala"></span></em></h1>
+ <p>${t('Some places stay with you long after you’ve left.','Manche Orte bleiben, lange nachdem wir sie verlassen haben.')}<br>${t('Let us find yours.','Wir finden Ihren.')}</p>
  <a href="#finder" class="discover">${t('Discover my Kerala','Mein Kerala entdecken')}${glyph('M2 12h19m-7-7 7 7-7 7')}</a></div>
  <div class="reel" role="group" aria-roledescription="${t('carousel','Karussell')}" aria-label="${t('Kerala destinations','Reiseziele in Kerala')}">
  <div class="fan">${panels}<button class="keepView pinPlace" data-pin="1" aria-label="${t('Save Munnar','Merken · Munnar')}" aria-pressed="false"><i data-i="heart"></i></button></div>
@@ -176,7 +196,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=23')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=24')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }

@@ -141,3 +141,29 @@ for(const url of urls){
 assert.equal(titles.size,32);assert.equal(descriptions.size,32)
 assert(readFileSync('public/robots.txt','utf8').includes(new URL(urls[0]).origin+'/sitemap.xml'))
 console.log('32 pages passed canonical, hreflang, metadata, structured data and internal link checks')
+
+// The hero, saved places, finder and PDF must all use the same destination IDs.
+const {pictures,destinations}=await import('./worker/taste.js')
+const {default:covers}=await import('./worker/landscapes.js')
+const galleryCSS=readFileSync('public/journal.css','utf8')
+for(const lang of ['en','de']){
+ const homepage=readFileSync(lang==='de'?'public/de/index.html':'public/index.html','utf8')
+ const hero=homepage.split('<section class="voyage"')[1].split('</section>')[0]
+ assert(hero.includes(lang==='de'?'Wenn nicht jetzt, wann dann?':'If not now, then when?'))
+ assert(!/PDF|email|E-Mail/i.test(hero))
+ const cards=hero.split('<a class="leaf"').slice(1).map(s=>s.split('</a>')[0])
+ assert.equal(cards.length,8)
+ const seen=new Set()
+ for(const card of cards){
+  const k=Number(card.match(/data-key="(\d+)"/)[1])
+  assert(card.includes('src="/'+pictures[k]+'.webp"'))
+  assert(card.includes('<strong>'+destinations[k]+'</strong>'))
+  assert(card.includes('aria-describedby="thought-'+k+'"') && card.includes('id="thought-'+k+'"') && card.includes('?</span>'))
+  assert(galleryCSS.includes('[data-place="'+k+'"]'))
+  seen.add(k)
+  const pdf=guide({lang,days:7,fav:k,extra:-1,from:0,option:0,avoid:0,count:2,slow:0,month:''})
+  assert(Buffer.from(pdf).includes(Buffer.from(covers[k],'base64')))
+ }
+ assert.equal(seen.size,8)
+}
+console.log('16 destination questions, themes, photographs and matching PDF covers passed')

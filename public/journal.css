@@ -122,7 +122,7 @@ header nav a:after{left:0}
 .quick [hidden],.tripActions [hidden],.contact [hidden],.guidePanel [hidden]{display:none!important}
 #chat{width:53px;height:53px;background:#087d4e;color:white;border:2px solid ivory;position:relative}
 #chat svg{width:30px;height:30px}
-#chat:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #078651;animation:ripple 2.8s ease-out infinite;pointer-events:none}
+#chat:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #078651;animation:ripple 2.8s ease-out 2 forwards;pointer-events:none}
 @keyframes ripple{0%,20%{transform:scale(1);opacity:.8}75%,100%{transform:scale(1.48);opacity:0}}
 body:has(dialog[open]) .quick,body:has(main :is(input,textarea,select):focus) .quick{display:none}
 .atlas,.method,.fieldnotes{padding:clamp(44px,6vw,104px) 0;border-bottom:1px solid var(--line)}
@@ -195,13 +195,19 @@ body[data-page=home] .mast header .gold:hover{color:#102b27;background:#f4d396}
 @keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.12)}}
 .stage{display:grid;grid-template-columns:38% 62%;align-items:center;width:min(90%,1500px);margin:auto;padding:clamp(48px,5vw,100px) 0;min-height:clamp(590px,76svh,880px)}
 .invitation{padding-left:2%;position:relative;z-index:1}
-.imprint{display:flex;align-items:center;gap:12px;color:#ffdc9f;text-transform:uppercase;letter-spacing:.18em;font:600 clamp(10px,.87vw,14px)/1.4 DM,sans-serif}
-.imprint img{width:34px;height:34px}
+.imprint{color:#ffdfaa;font:italic 400 clamp(25px,2.25vw,40px)/1.15 var(--serif);letter-spacing:-.02em}
+
 .journeyTitle{font:500 min(5.2vw,87px)/1 DM,sans-serif;letter-spacing:-.065em;color:#fffbef;margin:28px 0 24px}
 .journeyTitle em{display:block;width:fit-content;font:700 min(9vw,150px)/1 DM,sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:#ffdc9f;margin:.04em 0 0 -.044em}
 @supports (background-clip:text) or (-webkit-background-clip:text){
  @media screen and (forced-colors:none) and (prefers-contrast:no-preference){
-  .journeyTitle em{background:linear-gradient(#fff4d8 5%,#ffe4afa8 38%,#ffe2a37d 76%,#ffe4a5b0),url(/13.webp) center 36%/cover;background-color:#ffdc9f;background-blend-mode:screen,normal;background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px #081e1a70)}
+  .journeyTitle em,.journeyTitle em span:before{
+   --wash-gold:linear-gradient(#fff7df 5%,#ffe6b5b5 38%,#ffe2a388 76%,#ffe4a5b0);
+   background-image:var(--wash-gold),var(--first,url(/12.webp));background-size:cover;background-position:center var(--first-y,46%);
+   background-color:#ffdc9f;background-blend-mode:screen,normal;background-clip:text;-webkit-background-clip:text;color:transparent}
+  .journeyTitle em{position:relative;filter:drop-shadow(0 3px 8px #081e1a70)}
+  .journeyTitle em span:before{content:attr(data-word);position:absolute;inset:0;padding:inherit;pointer-events:none;user-select:none;background-image:var(--wash-gold),var(--second,url(/12.webp));background-position:center var(--second-y,46%);opacity:0;transition:opacity 1.8s ease}
+  .journeyTitle em.alternate span:before{opacity:1}
   .journeyTitle em::selection{background:#173f32;color:#fffdf2}
  }
 }
@@ -219,10 +225,10 @@ body[data-page=home] .mast header .gold:hover{color:#102b27;background:#f4d396}
 .playing .leaf[data-offset="0"] img{animation-play-state:running}
 .leaf[data-key="1"] img{object-position:67% center}
 .leafTitle,.leaf>svg{position:absolute;bottom:6%;z-index:1;transition:opacity .55s .32s;color:white}
-.leafTitle{left:7%;width:73%}
-.leafTitle span{display:block;font:500 clamp(10px,.88vw,14px)/1.4 DM;color:#ffe4b2;letter-spacing:.045em}
+.leafTitle{left:7%;width:86%}
+.leafTitle span{display:block;font:400 clamp(14px,1.08vw,18px)/1.35 DM,sans-serif;color:#fff9e9;margin-top:6px;max-width:29ch;text-wrap:pretty}
 .leafTitle strong{display:block;font:400 clamp(30px,2.7vw,50px)/1.1 var(--serif);letter-spacing:-.035em;margin-top:3px}
-.leaf>svg{right:6%;width:13%;height:auto;border-radius:50%;border:1px solid #fff9;padding:2.5%}
+.leaf>svg{top:19px;left:7%;width:28px;height:28px;border-radius:50%;border:1px solid #fffc;background:#0b211f80;padding:5px}
 .fan .keepView{position:absolute;right:calc((100% - var(--w))/2 + 11px);top:11px;width:44px;height:44px;border-radius:50%;color:white;background:#0c1d19a3;border:1px solid #fff7;z-index:6;backdrop-filter:blur(6px)}
 .keepView[aria-pressed=true] svg{stroke:#ffd69a;fill:#ffd69a}
 .leaf:not([data-offset="0"]) :is(.leafTitle,svg){opacity:0;transition:opacity .2s}
@@ -249,7 +255,7 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
  .invitation p{font-size:16px}
  .fan{aspect-ratio:1.48;--w:40%}
  .leafTitle strong{font-size:2.62vw}
- .leafTitle span{font-size:10px;letter-spacing:0}
+ .leafTitle span{font-size:13px}
  .transport{gap:10px}
 }
 @media(max-width:800px){
@@ -257,8 +263,8 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
  .scenery:after{background:linear-gradient(180deg,#071e1cce 0%,#0a1c19a1 34%,#102d2561 64%,#081d19f7)}
  .invitation{text-align:center;padding:0 14px}
  .imprint{justify-content:center;font-size:10px;gap:8px;letter-spacing:.14em}
- .imprint img{width:25px;height:25px}
- .voyage .imprint{display:none}
+
+ .voyage .imprint{display:block;font-size:clamp(20px,5.5vw,26px);margin-bottom:10px;letter-spacing:-.015em}
  .journeyTitle{font-size:min(9vw,49px);margin:0 auto 12px}
  .journeyTitle em{font-size:min(21vw,116px);margin:.03em auto 0;padding-right:.05em}
  .invitation p{max-width:25em;font-size:clamp(14px,3.95vw,17px);margin:0 auto 17px;line-height:1.42;text-wrap:balance}
@@ -268,7 +274,7 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
  .leaf:not([data-offset="0"]){--distance:55%;--size:.818;--tilt:27deg}
  .leaf:is([data-offset="2"],[data-offset="-2"]){--distance:90%;opacity:0;pointer-events:none}
  .leafTitle strong{font-size:clamp(26px,7vw,38px)}
- .leafTitle span{font-size:11px;letter-spacing:0}
+ .leafTitle span{font-size:clamp(13px,3.5vw,16px)}
  .transport{margin-top:16px;gap:9px;padding-right:10px}
  .transport button{width:44px;height:44px}
  .ticks{width:21vw;max-width:125px;gap:3px}
@@ -290,10 +296,7 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
 .voyage .vista.selected{opacity:1;z-index:1;visibility:visible;animation:blendScene 1.8s ease,drift 10s ease-out both;animation-play-state:running,paused}
 .voyage .vista:not(.selected){visibility:visible;opacity:1}
 .voyage .scenery:after{z-index:2;backdrop-filter:blur(4px)}
-.geoPair{position:absolute;left:7%;top:26px;z-index:1;color:white;font:500 clamp(10px,.8vw,13px)/1.4 DM;font-variant-numeric:tabular-nums;letter-spacing:.07em;text-shadow:0 1px 5px #000;white-space:pre;transition:opacity .5s .35s}
-.leaf:not([data-offset="0"]) .geoPair{opacity:0;transition:opacity .15s}
-.leaf:after{background:linear-gradient(0deg,#051612e8,transparent 42%,transparent 77%,#07191488)}
-@media(max-width:1100px){.geoPair{display:none}}
+.leaf:after{background:linear-gradient(0deg,#051612f5,#061b17a3 24%,transparent 53%,transparent 77%,#07191488)}
 @media(max-width:800px){
  .stage{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
  .voyage .scenery:after{backdrop-filter:blur(2px)}
@@ -413,7 +416,52 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
 @media(max-height:810px) and (max-width:800px){
  .journeyTitle{display:flex;align-items:baseline;justify-content:center;gap:.22em;font-size:min(8vw,36px);margin:0 auto 10px}
  .journeyTitle em{margin:0;font-size:min(15vw,70px)}
- .stage{gap:14px;padding-top:16px}
- .fan{height:clamp(170px,31svh,228px);--w:min(52%,174px)}
+ .stage{gap:12px;padding-top:10px}
+ .fan{height:clamp(180px,31svh,246px);--w:min(57%,210px)}
  .transport{margin-top:8px}
+}
+
+/* Destination colours follow the same place IDs as the travel planner. */
+[data-place="1"]{--place-ink:#305538;--haze:#6e9348}
+[data-place="6"]{--place-ink:#175554;--haze:#368f97}
+[data-place="7"]{--place-ink:#824125;--haze:#d77e3b}
+[data-place="0"]{--place-ink:#714c23;--haze:#d99b51}
+[data-place="8"]{--place-ink:#164867;--haze:#357aaa}
+[data-place="4"]{--place-ink:#0c503e;--haze:#17765a}
+:is([data-place="5"],[data-place="3"]){--place-ink:#74532e;--haze:#dcb677}
+[data-place="2"]{--place-ink:#863d2a;--haze:#cf6544}
+.scenery:before{content:"";position:absolute;inset:0;z-index:2;background-color:var(--haze);mix-blend-mode:color;opacity:.38;transition:background-color 1.8s ease}
+.voyage .scenery:after{z-index:3}
+.invitation p{text-wrap:pretty}
+.leaf img,.plate .landscape img,.brief img,.portrait img,.opening>img,.routes img{filter:saturate(.88) contrast(1.035)}
+.leaf[data-offset="0"] .leafTitle{text-shadow:0 1px 5px #030e0ca6}
+.leaf[data-offset="0"]:after{background:linear-gradient(0deg,#031713fc,#041914cc 25%,#071b1826 52%,transparent 68%,#07191466)}
+#quiz[data-place] :is(.portrait h2,.brief h3,.result h3,.choiceNote,.quizTop span){color:var(--place-ink,var(--ink))}
+#quiz :is(.portrait,.brief)>img{border-bottom:4px solid var(--place-ink,var(--ink))}
+#quiz .stop b{background:var(--place-ink,var(--ink));color:white}
+#quiz .paths :is(strong,span){transition:color .2s}
+#quiz .paths :is(a,button):hover strong{color:var(--rust)}
+@media(max-width:1100px){
+ .leaf[data-offset="0"]:after{background:linear-gradient(0deg,#021812fa,#061814c9 33%,transparent 69%,#07191466)}
+}
+@media(max-width:800px){
+ .invitation p{max-width:24em;font-size:clamp(14px,3.8vw,16px);line-height:1.35;margin-bottom:14px}
+ .stage{gap:clamp(16px,2.8svh,28px);padding-top:clamp(18px,3svh,34px)}
+ .fan{height:clamp(232px,min(75vw,35svh),384px);--w:55%}
+ .leaf>svg{top:16px}
+ .leafTitle{bottom:5%}
+ .transport{margin-top:10px}
+ .voyage .scenery:after{background:linear-gradient(180deg,#071e1ce6,#081f1cbc 33%,#102d2561 62%,#081d19fd)}
+}
+@media(max-width:800px) and (max-height:810px){
+ .stage{gap:12px;padding-top:12px}
+ .fan{height:clamp(180px,31svh,246px);--w:min(57%,210px)}
+ .voyage .imprint{font-size:20px;margin-bottom:5px}
+ .invitation p{font-size:14px;margin-bottom:12px}
+ .leafTitle span{font-size:13px;line-height:1.25;margin-top:4px}
+ .leafTitle strong{font-size:23px}
+ .transport{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .voyage *:before,.voyage *:after{transition:none!important}
 }

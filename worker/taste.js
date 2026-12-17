@@ -1,5 +1,5 @@
 export const destinations=['Kumarakom','Munnar','Fort Kochi','Marari','Thekkady','Marari','Alappuzha','Varkala','Kovalam']
-export const pictures=['g26','12','kochilanes','g28','g7','11','g26','16','g33']
+export const pictures=['g26','12','kochilanes','g28','g7','11','g4','16','g33']
 export const index=[3,1,0,4,2,4,5,6,7]
 export function memories(de){
 const t=(a,b)=>de?b:a
