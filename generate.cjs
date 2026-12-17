@@ -117,7 +117,7 @@ html=html.replace(/<nav[\s\S]*?<\/nav>/,desktop).replace(/<button id="menu".*?<\
  .replace('<header class="wrap">','<div class="mast"><header class="wrap">').replace('</header>','</header></div>')
  .replace('<dialog ',dock+'<dialog ').replace('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 const atlasNames=['Kumarakom','Munnar','Fort Kochi','Marari','Thekkady','Marari','Alappuzha','Varkala','Kovalam']
-const plate=['g26',12,'kochilanes','g28','g7',11,'backwaters',16,'g33']
+const plate=['g26',12,'kochilanes','g28','g7',11,'g31',16,'g33']
 const localNames=[5,0,6,4,7,4,1,2,3].map(n=>region[n])
 const short=t(['Watch the canoes pass before breakfast.','Follow the mist along a ridge of tea.','Take the long way to lunch through the spice shops.','Make space for a morning of Ayurveda.','Listen for birds in the forest canopy.','Walk barefoot past the fishing boats.','Trade the main channel for a narrow canal.','Stay on the cliff path until sunset.','Trace the bay towards the lighthouse.'],['Vor dem Frühstück ziehen die Kanus vorbei.','Folgen Sie dem Nebel über die Teehügel.','Zum Mittagessen durch die Gewürzgassen.','Ein Vormittag für Ayurveda.','Lauschen Sie den Vögeln in den Baumkronen.','Barfuß an den Fischerbooten vorbei.','Vom breiten Wasserweg in einen stillen Kanal.','Bleiben Sie bis zum Sonnenuntergang auf dem Klippenweg.','Folgen Sie der Bucht zum Leuchtturm.'])
 const savePlace=k=>`<button class="pinPlace" data-pin="${k}" aria-label="${t('Save ','Merken · ')+atlasNames[k]}" aria-pressed="false"><i data-i="heart"></i></button>`
@@ -165,7 +165,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=20')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }
