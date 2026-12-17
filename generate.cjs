@@ -123,8 +123,19 @@ const short=t(['Watch the canoes pass before breakfast.','Follow the mist along 
 const savePlace=k=>`<button class="pinPlace" data-pin="${k}" aria-label="${t('Save ','Merken · ')+atlasNames[k]}" aria-pressed="false"><i data-i="heart"></i></button>`
 const pickPlace=k=>`<a class="link" data-pick="${k}" href="${url(0)}?place=${k}#finder">${t('Start here','Hier beginnen')} →</a>`
 if(i===0){
- const feature=k=>`<figure class="plate"><a href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}"><img loading="lazy" src="/${plate[k]}.webp" alt=""><figcaption><span class="local">${localNames[k]}</span><h3>${atlasNames[k]}</h3><p>${short[k]}</p></figcaption></a><div>${pickPlace(k)}${savePlace(k)}</div></figure>`
- const atlas=`<section class="atlas" id="places"><h2>${t('Which Kerala will stay with you?','Welches Kerala bleibt Ihnen in Erinnerung?')}</h2><p>${t('Keep the places you love with the heart. We’ll use your collection to sketch a route.','Merken Sie sich Ihre Lieblingsorte mit dem Herz. Aus Ihrer Sammlung entsteht eine erste Route.')}</p><div class="plates">${[1,6,2,7,4,0,5,8].map(feature).join('')}</div><button class="pill" data-collection>${t('Open my collection','Meine Sammlung öffnen')}</button></section>
+ const feature=(k,j)=>{
+  const name=atlasNames[k], path=url(8+[1,6,7,8,5,0,2,4].indexOf(k))
+  return `<div class="plate" data-scene="${k}">
+   <a class="landscape" href="${path}" aria-labelledby="land-${k} see-${k}" aria-describedby="note-${k}">
+    <img loading="lazy" decoding="async" src="/${plate[k]}.webp" alt="">
+    <span class="reel" aria-hidden="true">0${j+1} <b></b> 08</span>
+    <div class="landTitle"><span>${localNames[k]}</span><h3 id="land-${k}">${name}</h3></div>
+    <div class="landNote"><p id="note-${k}">${short[k]}</p><span id="see-${k}">${t('Explore','Entdecken')} ↗</span></div>
+   </a>
+   ${savePlace(k)}${pickPlace(k)}
+  </div>`
+ }
+ const atlas=`<section class="atlas" id="places" aria-labelledby="atlasTitle"><div class="atlasIntro"><h2 id="atlasTitle">${t('Which Kerala will stay with you?','Welches Kerala bleibt Ihnen in Erinnerung?')}</h2><p>${t('Save the places you love with the heart. We’ll use your favourites to sketch a route.','Merken Sie sich Ihre Lieblingsorte mit dem Herz. Daraus planen wir Ihre erste Route.')}</p></div><div class="plates">${[1,6,2,7,4,0,5,8].map(feature).join('')}</div><button class="pill" data-collection>${t('Open my collection','Meine Sammlung öffnen')}</button></section>
  <section class="fieldnotes"><h2>${t('An hour to remember','Eine Stunde, die bleibt')}</h2><div>${[0,2,3].map((k,j)=>`<div><a href="/${de?'de/':''}?place=${k}#finder"><span>${['07:00','12:30','16:00'][j]}</span>${t(['A canoe on the lake','A food walk in Fort Kochi','Ayurveda by the coast'],['Im Kanu auf dem See','Ein kulinarischer Spaziergang','Ayurveda am Meer'])[j]} ↗</a>${savePlace(k)}</div>`).join('')}</div></section>
  <section class="routes"><h2>${t('Journeys to make your own','Reisen nach Ihren Wünschen')}</h2><div>${journeys.slice(0,3).map(([img,n],j)=>`<a href="${url(7)}?trip=${j}"><img loading="lazy" src="/${img}.webp" alt=""><span>${n}</span><u>${labels[7]}</u></a>`).join('')}</div></section>
  <section class="method"><h2>${t('How we plan with you','So planen wir mit Ihnen')}</h2><p>${t('Start with a place or a memory. We sketch a route you can edit. When you ask for a quote, our team checks the drives, stays and prices for your dates. You decide what to change before confirming.','Beginnen Sie mit einem Ort oder einer Erinnerung. Wir entwerfen eine Route, die Sie anpassen können. Für Ihr Angebot prüfen wir Fahrzeiten, Unterkünfte und Preise. Sie entscheiden vor der Buchung, was sich ändern soll.')}</p></section>`
@@ -165,7 +176,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=20')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=21')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }
