@@ -176,7 +176,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=21')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=19').replace('journal.css?v=19','journal.css?v=22')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }
