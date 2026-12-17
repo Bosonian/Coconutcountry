@@ -133,7 +133,7 @@ async function requestGuide(e){
 
 const prompts=memories(de)
 function entrance(){
- return `<div class="opening"><div><h2>${t('Where shall we begin?','Womit möchten Sie beginnen?')}</h2><p>${t('Tell us what you still think about from a past trip, or what you’d love to try next. We’ll find a place in Kerala that fits.','Welche Reise ist Ihnen in Erinnerung geblieben? Was möchten Sie als Nächstes erleben? Wir finden den passenden Ort in Kerala für Sie.')}</p>
+ return `<div class="opening"><div><h2>${t('What draws you to Kerala?','Was zieht Sie nach Kerala?')}</h2><p>${t('Tell us what you still think about from a past trip, or what you’d love to try next. We’ll find a place in Kerala that fits.','Welche Reise ist Ihnen in Erinnerung geblieben? Was möchten Sie als Nächstes erleben? Wir finden den passenden Ort in Kerala für Sie.')}</p>
  <div class="paths"><button data-memory><strong>${t('A place I loved','Ein Ort, den ich geliebt habe')}</strong><span>${t('Start with a favourite trip and the moment that stayed with you.','Beginnen Sie mit einer Reise und einem besonderen Moment.')}</span></button>
  <button data-taste><strong>${t('The way I like to travel','So reise ich gern')}</strong><span>${t('Choose what you’d like to make time for in Kerala.','Wählen Sie, wofür Sie sich in Kerala Zeit nehmen möchten.')}</span></button>
  <a href="${root}plan/"><strong>${t('I already have a plan','Ich habe schon einen Plan')}</strong><span>${t('Share your dates and ideas directly with our team.','Besprechen Sie Ihre Ideen und Termine direkt mit uns.')}</span></a></div></div>
@@ -168,6 +168,8 @@ function render(move=true){
 persist()
 const {step,fav,days:d,slow,count}=state
 box.dataset.place=[5,6,0].includes(step)?'':fav
+const invitation=$('.voyage .discover span')
+if(invitation)invitation.textContent=step===5?t('Let’s begin','Los geht’s'):step===3?t('View my route','Meine Route ansehen'):t('Continue planning','Weiterplanen')
 let html=step!==5?`<div class="quizTop"><button class="link" data-back>${t('Back','Zurück')}</button><span>${step===6||step===0||step===4?'Find My Kerala':destinations[fav]}</span><button class="link" data-reset>${t('Restart','Neu starten')}</button></div>`:''
 if(step===5)html=entrance()
 if(step!==5)html+='<div class="milestones">'+t(['Memories','Preferences','Your route'],['Erinnerungen','Wünsche','Ihre Route']).map((v,i)=>'<span '+(i===(step===3?2:[0,6].includes(step)?0:1)?'aria-current="step"':'')+'>'+v+'</span>').join('')+'</div>'

@@ -107,7 +107,7 @@ const more=t('More','Mehr')
 html=html.replace('aria-label="Saved offers"','aria-label="My Kerala collection"').replace('aria-label="Gespeicherte Angebote"','aria-label="Meine Kerala-Sammlung"')
 const dock=`<div class="travelDock" role="navigation" aria-label="${titleNav}">
 <a href="${url(0)}"${current(0)}>${glyph('M3 10 12 3l9 7v11h-7v-7h-4v7H3Z')}${t('Home','Start')}</a>
-<a href="${url(2)}"${current(2)}>${glyph('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM17 7l-3.5 6.5L7 17l3.5-6.5Z')}${t('Explore','Entdecken')}</a>
+<a href="${url(2)}"${current(2)}>${glyph('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM17 7l-3.5 6.5L7 17l3.5-6.5Z')}${labels[2]}</a>
 <a class="sunrise" href="${url(0)}#finder"><span>${glyph('M2 16h20M6 16a6 6 0 1 1 12 0M12 3v4M3 7l3 3m12 0 3-3M1 12l2 1m18 0 2-1M5 19h14M9 22h6')}</span>Find My Kerala</a>
 <button id="dockSaved" aria-haspopup="dialog"><i data-i="heart"></i>${t('Saved','Merkliste')}<b hidden></b></button>
 <button id="more" aria-haspopup="dialog"${![0,2].includes(active)?' class="selected"':''}>${glyph('M5 3h15v18H5zM9 3v18M3 7h3m-3 5h3m-3 5h3M12 8h5m-5 4h3')}${more}</button>
@@ -179,13 +179,13 @@ if(i===0){
   const label=atlasNames[k]
   return `<a class="leaf" data-offset="${pos}" data-key="${k}" href="${url(8+[1,6,7,8,5,0,2,4].indexOf(k))}" aria-label="${explore+label}" aria-describedby="thought-${k}" ${j?'tabindex="-1" aria-hidden="true"':''}><img draggable="false" alt="" src="/${shots[k]}.webp" fetchpriority="${!j?'high':Math.abs(pos)>2?'low':'auto'}"><span class="leafTitle"><strong>${label}</strong><span id="thought-${k}">${questions[k]}</span></span>${glyph('M5 19 19 5M6 5h13v13')}</a>`
  }).join('')
- const copy=`<section class="voyage" data-place="1" aria-label="${t('Discover Kerala','Kerala entdecken')}">
+ const copy=`<section class="voyage" data-place="1" aria-label="${t('Private journeys in Kerala','Individuelle Kerala-Reisen')}">
  <div class="scenery" aria-hidden="true">${backdrops}</div>
  <div class="stage">
  <div class="invitation"><div class="imprint">${t('If not now, then when?','Wenn nicht jetzt, wann dann?')}</div>
  <h1 class="journeyTitle">Find My <em>Kerala<span aria-hidden="true" data-word="Kerala"></span></em></h1>
  <p>${t('Some places stay with you long after you’ve left.','Manche Orte bleiben, lange nachdem wir sie verlassen haben.')}<br>${t('Let us find yours.','Wir finden Ihren.')}</p>
- <a href="#finder" class="discover">${t('Discover my Kerala','Mein Kerala entdecken')}${glyph('M2 12h19m-7-7 7 7-7 7')}</a></div>
+ <a href="#finder" class="discover"><span>${t('Let’s begin','Los geht’s')}</span>${glyph('M2 12h19m-7-7 7 7-7 7')}</a></div>
  <div class="reel" role="group" aria-roledescription="${t('carousel','Karussell')}" aria-label="${t('Kerala destinations','Reiseziele in Kerala')}">
  <div class="fan">${panels}<button class="keepView pinPlace" data-pin="1" aria-label="${t('Save Munnar','Merken · Munnar')}" aria-pressed="false"><i data-i="heart"></i></button></div>
  <div class="transport"><button id="rewind" aria-label="${t('Previous destination','Vorheriges Reiseziel')}"><i data-i="left"></i></button>
@@ -196,7 +196,7 @@ if(i===0){
  </div></div></section>`
  html=html.replace(/<div class="hero">[\s\S]*?<main /,copy+'<main ')
 }
-html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=24')
+html=seo.optimise(html,{i,lang,path,articles,url,offers}).replaceAll('v=17','v=25')
 fs.mkdirSync('public'+url(i),{recursive:true});fs.writeFileSync('public'+url(i)+'index.html',html)
 }
 }

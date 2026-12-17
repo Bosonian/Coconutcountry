@@ -465,3 +465,50 @@ body[data-page=home] main.wrap{padding-top:clamp(45px,5.4vw,92px)}
 @media(prefers-reduced-motion:reduce){
  .voyage *:before,.voyage *:after{transition:none!important}
 }
+
+/* The home page stays in one forest palette from the first frame to the footer. */
+@media screen{
+ body[data-page=home]{--forest:#10271f;--grove:#18342a;--sand:#f5e8ce;--honey:#f3cb8b;--leaf-text:#d9d7bd;background:var(--forest)}
+ body[data-page=home] :is(.mast,footer){background:#10281f;color:var(--sand)}
+ body[data-page=home] main.wrap{color:var(--sand);--ink:var(--sand);--rust:var(--honey);--line:#baaa784d;--paper:var(--forest);--tint:var(--grove)}
+ body[data-page=home] .atlas{--night:var(--forest);color:var(--sand);border-bottom:1px solid var(--line)}
+ body[data-page=home] :is(.founder p,.method p,.atlasIntro p,aside p){color:var(--leaf-text)}
+ body[data-page=home] .founder .pill{color:var(--honey)}
+ body[data-page=home] .founder .pill:hover{background:none;color:var(--sand)}
+ body[data-page=home] .atlas>button.pill,body[data-page=home] aside .gold,.voyage .discover{background:var(--honey);color:var(--forest);border-color:transparent}
+ body[data-page=home] .atlas>button.pill:hover,body[data-page=home] aside .gold:hover,.voyage .discover:hover{background:#ffdfaa}
+ .voyage .discover{min-width:172px;justify-content:space-between}
+ body[data-page=home] .routeTrail path{stroke:#d9b677}
+ body[data-page=home] :is(.routeTrail circle,.pinPlace[aria-pressed=true] svg){fill:var(--honey);stroke:var(--honey)}
+ body[data-page=home] .opening:after{filter:sepia(1) brightness(1.7);opacity:.7}
+ body[data-page=home] main.wrap:before{filter:brightness(2);opacity:.06}
+ body[data-page=home] .travelDock{background:#112e24f7;border-color:#c3a46b80;color:var(--sand)}
+ body[data-page=home] .travelDock :is([aria-current],.selected),body[data-page=home] .travelDock .sunrise{color:var(--honey)}
+ body[data-page=home] .sunrise span{background:var(--honey);color:var(--forest);border-color:var(--forest);box-shadow:0 0 0 1px #e6bd77}
+ body[data-page=home] #toTop{background:var(--grove);color:var(--sand)}
+ .voyage .scenery:after{background-color:#112a1e2b}
+ .voyage:after{position:absolute;content:"";inset:auto 0 0;height:20%;background:linear-gradient(transparent,var(--forest));pointer-events:none;z-index:-1}
+ .voyage[data-place="6"]{--haze:#537f63}
+ .voyage[data-place="8"]{--haze:#618359}
+ .voyage :is(.leaf[data-key="6"],.leaf[data-key="8"]) img,.plate:is([data-scene="6"],[data-scene="8"]) img{filter:saturate(.7) sepia(.24) contrast(1.04)}
+ .voyage:is([data-place="6"],[data-place="8"]) .scenery:after{background-color:#102c1c6b}
+ .voyage .scenery:after{transition:background-color 1.8s ease}
+ .voyage .scenery:before{opacity:.55}
+ .voyage .leafTitle,.voyage .transport{color:#faefd7}
+ body[data-page=home] .plate .landscape{color:var(--sand)}
+ body[data-page=home] #quiz{color-scheme:dark;--accent:color-mix(in srgb,var(--honey) 75%,var(--haze,#d3ab6b));color:var(--sand)}
+ #finder #quiz :is(p,.paths span,.fine){color:var(--leaf-text)}
+ #finder #quiz :is(.paths,.paths>*,.quizTop,.limits label,.twoways button,.opts button,.origins button,.guidePanel,.match){border-color:var(--line)}
+ #finder #quiz :is(.portrait h2,.brief h3,.result h3,.choiceNote,.quizTop span,.link,.local,.adjust button){color:var(--accent)}
+ #finder #quiz :is(.portrait,.match,.guidePanel){background:var(--grove)}
+ #finder #quiz :is(.guidePanel form,.tripActions){background:var(--forest);color:var(--sand)}
+ #finder #quiz :is(.opts button,.twoways button,.origins button){color:var(--sand)}
+ #finder #quiz :is(.pill,.opts button[aria-pressed=true],.origins button[aria-pressed=true],.twoways button:hover,.origins button:hover,.stop b){background:var(--honey);color:var(--forest);border-color:transparent}
+ #finder #quiz :is(input,textarea,select){background-color:#0d231b;border-color:#b9ae89;color:var(--sand);accent-color:var(--honey)}
+ #finder #quiz select{appearance:auto;background-image:none}
+ #finder #quiz .guidePanel .send a+a{background:transparent;color:var(--honey);border:1px solid currentColor}
+ #finder #quiz .map{filter:sepia(.26) saturate(.8) brightness(.93)}
+ #finder #quiz :is(.brief,.portrait)>img{border-color:var(--accent)}
+ body[data-page=home] :focus-visible{outline-color:var(--honey)}
+}
+@media screen{body[data-page=home] main aside{padding:clamp(28px,4vw,60px) 6%}body[data-page=home] .landTitle h3{filter:sepia(.26) drop-shadow(0 1px 3px #00191482) drop-shadow(0 2px 10px #00191466)}}

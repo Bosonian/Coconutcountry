@@ -30,7 +30,7 @@ function collection(){
  return '<div class="myPlaces">'+(route?'<div><a href="'+root+'?'+route+'#finder">'+t('Open saved itinerary','Gespeicherte Route öffnen')+'</a><button data-forget aria-label="'+t('Remove route','Route entfernen')+'">'+icon('close')+'</button></div>':'')+
  [...pins].map(n=>'<div><a href="'+root+pinPaths[n]+'/">'+pinNames[n]+'</a><button data-pin="'+n+'" aria-label="'+t('Remove ','Entfernen · ')+pinNames[n]+'">'+icon('close')+'</button></div>').join('')+
  (pins.size?'<a class="pill" href="'+root+'?collection=1#finder">'+t('Create my itinerary','Meine Route erstellen')+'</a>':'')+
- '<a class="link" href="'+root+'#places">'+t('Discover Kerala','Kerala entdecken')+' →</a></div>'
+ '<a class="link" href="'+root+'#places">'+t('Browse destinations','Reiseziele ansehen')+' →</a></div>'
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-pin]')
